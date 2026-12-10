@@ -1,0 +1,19 @@
+---
+name: hormozi-market-research
+description: >-
+  Use when choosing a market, extracting real customer pain language, and
+  planning a demand test before building an offer. Unofficial; do not copy book
+  text.
+---
+Adapted from github.com/alexsmedile/hormozi-skills (MIT, (c) 2026 Alessandro Smedile). This pack is unofficial and is not affiliated with Alex Hormozi or Acquisition.com. The staged files are at `/home/box/skill-files/hormozi-skills/`.
+
+# How to run
+1. Read `/home/box/skill-files/hormozi-skills/skills/market-research/SKILL.md` in full and follow it. Resolve any `references/` inside that skill folder.
+2. Related skills in this pack include hormozi-offer (also covers offer audits, bonus stacks and angles), hormozi-pitch (also covers objections), ad-copywriting (hook formulas), hormozi-business-model and hormozi-market-research; for pricing use marketingskills-pricing. Start a new offer at `hormozi-offer` unless a narrower task is named.
+3. The optional orchestrator prompt is at `/home/box/skill-files/hormozi-skills/agents/hormozi-orchestrator.md`. Do not treat it as a second copy of a book.
+
+# Notes for this setup
+- Unofficial. Use the frameworks (value equation, value stack, guarantee design) as working methods only.
+- Never copy, quote, or closely paraphrase text from Hormozi's books into a manuscript, guidebook, lead magnet, or post.
+- Do not invent results, testimonials, or guarantees. netembark.com copy never mentions pricing. 12–16% is an average, never a guarantee.
+- Base pain language on real research or author-supplied notes, not invented quotes.

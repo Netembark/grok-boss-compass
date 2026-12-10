@@ -1,0 +1,4 @@
+# Attribution
+- Workflow idea (competitor discovery, EU impression data, top-15% filter, mechanical + judgment filters, paused creation): Jono Catliff, "Claude Code Google Ads: Steal Your Competitor's Best Ads", https://youtu.be/AL3b4kmgsb4 (YouTube, ~Nov 4 2026). Paraphrased method, no text copied.
+- Apify Actor routing table (Meta/Google primary and fallback Actors, cost-cap practice, save-dataset-to-disk tip): adapted from `apify-ads-intelligence` by Sameh Jarour, apify/awesome-skills, Apache License 2.0, https://github.com/apify/awesome-skills/blob/main/skills/apify-ads-intelligence/SKILL.md (repo commit 851fdfd, 2026-11-12). Modified: reduced to two platforms, made optional and approval-gated.
+- Everything else (policy gate, scoring rubric, approval gate, check_ads.py) is Netembark's own.

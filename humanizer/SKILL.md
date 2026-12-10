@@ -1,0 +1,46 @@
+---
+name: humanizer
+description: >-
+  Use when drafting, editing or reviewing prose (books, guidebooks, blog posts,
+  scripts, emails, ads, web page copy) so it reads like a person wrote it
+  without changing what it says: cut filler phrases, stock AI structures, staged
+  openers, not-X-but-Y contrasts, forced triads, dash overuse, inflated claims,
+  stock AI words, fake specifics and template headings. Includes the copy
+  checklist and the draft, audit, final loop.
+---
+Adapted from github.com/blader/humanizer (MIT, (c) 2025 Siqi Chen), based on Wikipedia's "Signs of AI writing", with the phrase and structure lists from github.com/hardikpandya/stop-slop (MIT, (c) 2025 Hardik Pandya) merged in. The copy rules from github.com/miqdadbadjuber/anti-slop (MIT, skill `antislop-copywriting`, now retired) are folded in below and in `antislop-patterns.md`.
+
+# How to run
+1. Read `/home/box/skill-files/humanizer/SKILL.md` in full (about 32 KB). It is the complete pattern list and rewrite method.
+2. For a fast cut pass, or when the text is filler-heavy, also load the stop-slop lists as needed: `/home/box/skill-files/stop-slop/SKILL.md` (core rules + final checklist), `references/phrases.md` (filler and crutch phrases), `references/structures.md` (stock AI sentence structures) and `references/examples.md` (before/after).
+3. For patterns those lists miss (copula avoidance, "serves as" and "boasts", scene-setting hypotheticals, theatrical takeaways, participial tack-ons, speculative gap-filling, colon-reveal headings, template section names, line-per-sentence posts), use `antislop-patterns.md` in this skill's folder. It has 53 patterns, each with the tell and a fix.
+4. Rewrite the text so it reads like the writer, keeping every claim, number, name, quote and fact the same. Change only phrasing and structure. Never add facts.
+5. Run the loop and checklist below, then finish with stop-slop's final checklist.
+6. Ignore the repos' package, plugin and validation files; only the SKILL.md and reference files matter here.
+
+# Draft, audit, final
+1. **Draft.** Rewrite applying the patterns. It should read naturally aloud, vary sentence length, prefer specific detail and simple verbs, and keep the right register.
+2. **Audit.** Answer two questions briefly: "What makes this obviously AI generated?" and "Does it state any fact, name, number, date or citation that is not in the source?" A fabrication is a defect even when it sounds more human than the vague original.
+3. **Final.** Fix both answers, then check for em dashes one last time.
+
+# Judgment rules
+- **Look for clusters, not single tells.** One em dash, one "however" or one short punchy sentence proves nothing. Em dashes plus a forced triad plus "vibrant tapestry" plus a generic conclusion is a confession.
+- **Don't flag these on their own:** perfect grammar, mixed casual and formal register, plain dry prose, formal vocabulary, one transition word, curly quotes, unsourced claims, or phrases inside quotations, titles and names being discussed.
+- **Leave alone when you see human signs:** specific, hard-to-fabricate detail (a real address, an odd quote), mixed feelings and unresolved tension, era-bound references, varied sentence length, genuine asides and self-corrections. Over-editing destroys these.
+- **Don't over-sterilize.** Copy with no voice is as obviously machine-made as copy full of tells. When the writer supplies a voice or a sample, read it first, match its sentence lengths, vocabulary, openings and punctuation, and let it outrank these rules, except for the em dash rule below.
+- **Em dashes:** replace each one in agent-written copy with a period, comma, colon or parentheses (or restructure). Also catch spaced ` — ` and ` -- ` used the same way. If the author's own sample uses them, name the character, say so, and ask whether to keep them. Don't keep or cut them silently.
+
+# Copy checklist (run before handing back)
+- No fabricated numbers, testimonials, names, dates or claims. Everything real or a labeled placeholder.
+- Buzzwords ("AI powered", "seamless", "revolutionary", "cutting edge", "powerful", "effortless") and empty vocabulary replaced with specific, evidenced wording.
+- No all-caps emphasis, stacked exclamation marks, or quotation marks used as emphasis.
+- Every sentence names its actor: no actorless passive, no abstraction given a human verb.
+- CTAs specific to the action, not "Get Started" or "Learn More".
+- No forced rule of three, not-X-but-Y contrasts, staccato drama, theatrical takeaways, aphorism formulas or false ranges.
+- No manufactured suspense: no deferred subjects, teaser reveals ("The result?"), self-answered questions, or hypothetical scenes standing in for a real example.
+- No participial tack-ons praising the point, mic-drop closers or summary echoes.
+- No chatbot openers or closers, faux-intimate reader address, audience sweeps, straw-man setups, reflexive concessions or knowledge-cutoff disclaimers.
+- No temporal runway clichés ("in today's fast-paced world") and no keynote cadence (anaphora stacks, "But that's not all").
+- Plain verbs and real quantities: no "serves as" or "boasts" for "is" or "has", no vague "a myriad of".
+- Headings label the content: no colon-reveal titles, no "Key Takeaways" or "Final Thoughts", arguments in prose rather than bullets, sentence case in list items.
+- The copy has a real voice (the author's or a chosen tone), and it sounds like a person when read aloud.
