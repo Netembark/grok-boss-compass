@@ -139,7 +139,7 @@ These are the web-copy rules that matter most before copy ships. Fix them before
 
 - **No invented proof.** No unsourced numbers or statistics, no fictional testimonials (invented names, titles or AI avatars), and no made-up security, compliance or performance claims. If there is no real proof, leave it out or use a visible placeholder such as `[REAL DATA]`. An empty section beats a fabricated one.
 - **No generic FAQ.** Every question must be a real concern of this business's customers. If you don't know what they ask, don't write an FAQ.
-- **Specific CTAs.** Name the action ("Book a consultation"), not "Get Started", "Learn More", "Try Now", "Explore" or "Discover". On Netembark sites, the destination follows the site rules.
+- **Specific CTAs.** Name the action ("Book a consultation"), not "Get Started", "Learn More", "Try Now", "Explore" or "Discover". The destination follows the site's own rules.
 - **Buzzword check.** Replace "AI powered", "seamless", "revolutionary", "cutting edge", "powerful" and "effortless" with what the thing actually does, and show evidence.
 - **No em dashes** in copy you write. Use a period, comma, colon or parentheses. If the client's own sample uses them, ask before keeping or cutting them.
 - **Read it aloud.** If it sounds like a model padded it, it needs another pass.
@@ -350,3 +350,14 @@ For headlines and CTAs, provide 2-3 options:
 - **emails**: For email copywriting
 - **popups**: For popup and modal copy
 - **ab-testing**: To test copy variations
+
+## Customize for your business
+
+Set these before using the skill (or ask the user). Where this skill refers to "house rules", "your policy" or "the owner", use these values:
+- **Brand name and spelling**, and who the work is prepared by.
+- **Approval owner:** who must approve anything before it is published, sent, or changed on a live site or account.
+- **CTA destination:** where calls to action point in your own marketing. Client work always uses the client's approved pages.
+- **Public pricing policy:** whether prices may appear in public copy.
+- **Approved claims:** credentials, awards, partner badges and benchmark figures you can prove, with their exact wording.
+- **Approved tools:** which image, video and AI services may be used, and for which kinds of work.
+- **Reporting time zone.**

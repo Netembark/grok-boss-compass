@@ -15,7 +15,7 @@ Adapted from github.com/alexsmedile/hormozi-skills (MIT, (c) 2026 Alessandro Sme
 # Notes for this setup
 - Unofficial. Use the frameworks (value equation, value stack, guarantee design) as working methods only.
 - Never copy, quote, or closely paraphrase text from Hormozi's books into a manuscript, guidebook, lead magnet, or post.
-- Do not invent results, testimonials, or guarantees. netembark.com copy never mentions pricing. 12–16% is an average, never a guarantee.
+- Do not invent results, testimonials, or guarantees. Keep prices out of public site copy if the business's pricing policy says so (see Customize for your business). Treat any conversion-rate benchmark as an average, never a guarantee.
 
 # Delivery model and offer ladder (merged from 2 removed skills)
 Full steps are in `$SKILL_FILES/hormozi-skills/skills/dfy-dwy-diy/SKILL.md` and `.../productize/SKILL.md`.
@@ -40,10 +40,21 @@ Full steps are in `$SKILL_FILES/hormozi-skills/skills/dfy-dwy-diy/SKILL.md` and 
 - Downsells: one, such as a lighter version or a smaller product. A downsell should feel helpful, not desperate.
 
 Guardrails:
-- netembark.com copy never mentions pricing. Describe the ladder by outcome and level of support, not by price.
-- 12–16% is an average, never a guarantee.
+- If public pricing is off-limits, describe the ladder in public copy by outcome and level of support, not by price.
+
+
+## Customize for your business
+
+Set these before using the skill (or ask the user). Where this skill refers to "house rules", "your policy" or "the owner", use these values:
+- **Brand name and spelling**, and who the work is prepared by.
+- **Approval owner:** who must approve anything before it is published, sent, or changed on a live site or account.
+- **CTA destination:** where calls to action point in your own marketing. Client work always uses the client's approved pages.
+- **Public pricing policy:** whether prices may appear in public copy.
+- **Approved claims:** credentials, awards, partner badges and benchmark figures you can prove, with their exact wording.
+- **Approved tools:** which image, video and AI services may be used, and for which kinds of work.
+- **Reporting time zone.**
 
 ## Platform notes: path placeholders
 
-- `$SKILL_FILES` is the folder that holds local clones of the upstream projects this skill wraps (named in its Source line). Netembark's bots keep them in one folder in their own environment. On another platform, clone the upstream repo named in the Source line and point `SKILL_FILES` at its parent folder. If you cannot get the upstream files, the guidance in this file still applies, but the helper scripts and long reference texts are not included in this repository.
+- `$SKILL_FILES` is the folder that holds local clones of the upstream projects this skill wraps (named in its Source line). On another platform, clone the upstream repo named in the Source line and point `SKILL_FILES` at its parent folder. If you cannot get the upstream files, the guidance in this file still applies, but the helper scripts and long reference texts are not included in this repository.
 - `<project-dir>` is any persistent folder where you keep work files, and `<skills-dir>` is the folder where these skills are installed.

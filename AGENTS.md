@@ -19,8 +19,9 @@ Paste the relevant `SKILL.md` into the system prompt or the conversation, and at
 
 ## Conventions in this library
 
-- **Platform notes.** Sections titled "Platform notes" describe the original Netembark / Grok Bot environment (connectors, sandbox limits). Treat them as examples and adapt or skip them elsewhere.
+- **Platform notes.** Sections titled "Platform notes" describe the environment the library was first built in (sandbox limits, path placeholders). Treat them as examples and adapt or skip them elsewhere.
 - **Placeholders.** `$SKILL_FILES` is a folder of upstream project clones that some wrapper skills read; the upstream repo is named in each skill's Source line and is not included here. `<project-dir>` is any persistent work folder. `<skills-dir>` is where these skills are installed.
+- **Customize for your business.** Skills that need company context have a section with that title (brand name, approval owner, CTA destination, pricing policy, approved claims and tools, reporting time zone). Fill it in, or ask the user, before using the skill.
 - **Owner approval.** Many skills say work needs "the owner's" approval before it goes out or changes a client account. Keep that rule: draft, show, then wait for an explicit yes.
 - **Never print secrets.** Do not echo API keys, tokens or passwords into chat, files or logs.
 - **Licenses.** Skills adapted from open-source projects keep their license files or credit lines. Keep them if you copy a skill.

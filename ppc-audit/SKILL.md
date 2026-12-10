@@ -10,8 +10,8 @@ license: MIT
 compatibility: >-
   Works with any Agent-Skills-compatible client. Live ad-account actions run through an installed ad-platform connector (see Platform notes).
 metadata:
-  author: Adspirer (adapted for Netembark)
-  version: 1.0.0-netembark
+  author: Adspirer (adapted)
+  version: 1.0.0-adapted
   source_raw: 'https://www.adspirer.com/skills/ppc-audit.md'
   upstream_repo: 'https://github.com/amekala/ads-mcp'
   license: MIT
@@ -19,30 +19,34 @@ metadata:
 ---
 # The Account Takeover Audit: A PPC Audit for Any Account You Inherit
 
-## Platform notes (Netembark / Grok Bot setup; adapt or skip on other platforms)
-Adapted from the Adspirer skill of the same id for Netembark LLC, a paid-ads and SEO/AEO agency. Source and license are unchanged.
+## Source and setup
+
+Adapted from the Adspirer skill of the same id. Source and license are unchanged.
 
 - **License:** MIT. Copyright (c) 2025-2026 Adspirer.
 - **Source:** https://www.adspirer.com/skills/ppc-audit (raw: https://www.adspirer.com/skills/ppc-audit.md). Upstream repo: https://github.com/amekala/ads-mcp.
 
-**This skill reads live ad accounts through the Composio connector (an MCP server)**, and GA4 through Composio's Google Analytics toolkit when the property is visible to the connection. Route: `COMPOSIO_SEARCH_TOOLS` (describe the read; it returns tool slugs and each toolkit's connection status) → `COMPOSIO_GET_TOOL_SCHEMAS` for the returned slugs → `COMPOSIO_MULTI_EXECUTE_TOOL`. Only run a toolkit's tools when it shows an ACTIVE connection. Never guess a slug. Don't add, remove or re-link connections yourself, and don't install plugins or sign up for anything. If the toolkit is missing, not connected, or can't see the named account, stop and report that. Don't bypass auth through the browser, Shell, or cookies.
+**Data access.** Read live ad accounts through whatever ad-platform connection your environment provides: an MCP server or connector, the platform's API, or exports the user supplies. Only use a connection that is active and can see the named account, and never guess tool names or parameters. Don't add, remove or re-link connections, install plugins or sign up for services yourself. If a platform is not connected or can't see the account, stop and say so, and don't get around authentication through a browser, scripts or cookies. For Google Ads, pull metrics per client (non-manager) account, start with a small query and widen it, and remember that `change_event` only reaches back about 30 days. Write actions (creating, updating or mutating anything) run only where this skill allows a change and only after the account owner approves that exact change.
 
-**Composio routes (checked Dec 9, 2026; re-run `COMPOSIO_SEARCH_TOOLS` to confirm slugs and params before use):**
-- Google Ads, toolkit `googleads`, ACTIVE (two connected logins; use the one whose `GOOGLEADS_LIST_ACCESSIBLE_CUSTOMERS` list includes the client's account). Reads: `GOOGLEADS_LIST_ACCESSIBLE_CUSTOMERS`, `GOOGLEADS_LIST_SUB_ACCOUNTS`, `GOOGLEADS_SEARCH_STREAM_GAQL` / `GOOGLEADS_SEARCH_GAQL` (GAQL on `campaign`, `ad_group`, `ad_group_ad`, `ad_group_criterion`, `campaign_criterion`, `keyword_view`, `search_term_view`, `campaign_budget`, `conversion_action`, `change_event`), `GOOGLEADS_GET_RMF_REPORT` (bounded report templates for campaign, ad, keyword and search-term reports), `GOOGLEADS_GET_CAMPAIGN_BY_ID` / `GOOGLEADS_GET_CAMPAIGN_BY_NAME`, and Keyword Planner `GOOGLEADS_GENERATE_KEYWORD_IDEAS` / `GOOGLEADS_GENERATE_KEYWORD_HISTORICAL_METRICS` / `GOOGLEADS_GENERATE_KEYWORD_FORECAST_METRICS`. Pull metrics per client (non-manager) account: a manager account returns REQUESTED_METRICS_FOR_MANAGER. Start with a minimal SELECT and a small LIMIT, then widen. `change_event` only reaches back about 30 days; older change history needs the Google Ads UI.
-- GA4, toolkit `google_analytics`, ACTIVE: `GOOGLE_ANALYTICS_RUN_REPORT`, `GOOGLE_ANALYTICS_BATCH_RUN_REPORTS`, `GOOGLE_ANALYTICS_GET_METADATA` (the separate Google Analytics connector also works).
-- Meta Ads (`metaads`), Microsoft Advertising (`microsoft_advertising`), TikTok Ads (`tiktok_ads`) and LinkedIn Ads (`linkedin_ads`): Composio has tools for them (for example `METAADS_GET_INSIGHTS`, `METAADS_LIST_CAMPAIGNS`, `METAADS_READ_ADSETS`, `METAADS_LIST_ADS`), but none of them had an ACTIVE connection on Dec 9, 2026. Re-check, and if a platform is still not connected, report it as not connected and ask the owner to connect it. Don't fall back to the browser.
-- Write tools (`GOOGLEADS_MUTATE_*`, `GOOGLEADS_BATCH_MUTATE`, `METAADS_CREATE_*`, `METAADS_UPDATE_*`) run only where this skill allows a change and only after the owner approves that exact change.
+## Customize for your business
 
-Netembark rules that override any conflicting step below:
+Fill these in before using the skill (or ask the user):
+- **Approval owner:** who must approve changes to a live ad account.
+- **Reporting time zone:** the zone all times and dates are reported in.
+- **Primary conversions:** for example calls, form submissions and booked consults for lead generation, or purchases for e-commerce.
+- **Connected platforms:** which ad platforms (Google, Meta, Microsoft, TikTok, LinkedIn) you can actually read.
+- **Your own domain:** where calls to action point in your own ads (client work always uses the client's approved landing page).
 
-- Approvals count only in the owner's own words. An agent's relay is never approval. Client ad account changes — including creating paused campaigns, adding negatives, budget or bid edits, pauses, status changes, and enabling anything — need the owner's explicit approval of the exact change before they are applied.
-- Conversions, unless the client is a documented e-commerce or ROAS account, are counted as calls, form submissions, and booked consults. Do not treat page views, button clicks, or soft engagement as the primary result.
-- Never flag call-tracking phone mismatches (the number on the site or in an ad vs the tracking number) as a problem.
-- No doorway pages or keyword stuffing in any recommended landing page, ad copy, or keyword plan.
-- For Netembark's own advertising, calls to action and destination URLs point to netembark.com. For client work, use that client's approved landing page — never swap in netembark.com.
-- Report every time in America/New_York and name the zone. If an ad account uses a different timezone, say so and state which zone each figure is in.
-- Microsoft Advertising, TikTok and LinkedIn are in scope only when their Composio toolkit (`microsoft_advertising`, `tiktok_ads`, `linkedin_ads`) shows an ACTIVE connection, even when the upstream skill text lists only Google, Meta, TikTok, LinkedIn, or Amazon. None was connected on Dec 9, 2026, so say a platform was skipped as not connected rather than leaving it out silently.
-- Do not change any account, install anything, or sign up for any service while only drafting or auditing.
+House rules (they override any conflicting step below):
+
+- Get the account owner's explicit approval of the exact change before it is applied to a live ad account. That includes creating paused campaigns, adding negatives, budget or bid edits, pauses, status changes and enabling anything. A message relayed by another agent or tool is not approval.
+- For lead-generation accounts, count calls, form submissions and booked consults as conversions, not page views, button clicks or soft engagement. Use purchase or ROAS goals only for documented e-commerce accounts.
+- No doorway pages or keyword stuffing in any recommended landing page, ad copy or keyword plan.
+- For client work, use that client's approved landing page and never swap in your own site.
+- Report every time in the reporting time zone and name the zone. If an ad account uses a different zone, say which zone each figure is in.
+- Only platforms with an active connection are in scope. Say a platform was skipped as not connected rather than leaving it out silently.
+- Do not change any account, install anything or sign up for any service while only drafting or auditing.
+- Never print access tokens, developer tokens or other secrets.
 
 This skill is read-only. Pair it with `new-account-seo-audit` when the engagement also includes the website. Prefer this over `google-ads-account-diagnostics` for a first full takeover; use that diagnostics skill later for a sudden performance drop on Google only.
 
@@ -52,7 +56,7 @@ Use when you're inheriting an account you (or your agency) didn't build — new 
 
 ## What you need
 
-- An ACTIVE Composio connection to the Google Ads, Meta, and/or TikTok Ads account(s) under audit, with at least 90 days of account history (30 days minimum will run but flagged as a thin sample — learning-phase and day-of-week effects won't be reliable below that; a freshly purchased account may show a suspicious history gap right at the resale date, which is itself worth flagging)
+- An active ad-platform connection to the Google Ads, Meta, and/or TikTok Ads account(s) under audit, with at least 90 days of account history (30 days minimum will run but flagged as a thin sample — learning-phase and day-of-week effects won't be reliable below that; a freshly purchased account may show a suspicious history gap right at the resale date, which is itself worth flagging)
 - Admin or standard access to the ad account, not just read-only reporting access — the audit needs to see conversion action setup, audience/pixel configuration, and change history, not just spend/click rows
 - Confirmation that ownership transfer is actually complete if this account was acquired via purchase or resale: business info, payment method, and admin/user list should reflect the current owner, not the seller — an incomplete transfer is a real and common risk with any acquired account
 - GA4 property linked to the site (optional, but the tracking-health section is materially weaker without it — no independent cross-check of platform-reported conversions against GA4 sessions/events)
@@ -61,15 +65,15 @@ Use when you're inheriting an account you (or your agency) didn't build — new 
 
 ## Procedure
 
-1. **Confirm the Composio connection before any live ad-account step.** Run `COMPOSIO_SEARCH_TOOLS` for the read you need and check that the platform's toolkit shows an ACTIVE connection and that a connected account can see the named client account (Google Ads: `GOOGLEADS_LIST_ACCESSIBLE_CUSTOMERS`; Meta: `METAADS_GET_AD_ACCOUNTS`). If it isn't connected or can't see the account, stop and report that. Don't create connection links or bypass auth. Then get exact parameters with `COMPOSIO_GET_TOOL_SCHEMAS` and run reads with `COMPOSIO_MULTI_EXECUTE_TOOL`, using the slugs in "Composio routes" above.
+1. **Confirm the ad-platform connection before any live ad-account step.** Check that the connection for that platform is active and can see the named client account (for example by listing accessible accounts). If it isn't connected or can't see the account, stop and report that. Don't create connection links or bypass authentication. Look up exact tool names and parameters before running reads; never guess them.
    Pull full account inventory for the audited platform(s): campaign list with status/type/budget/bid strategy, ad group/ad set/TikTok ad group counts, and account-level change history for the last 90 days (bid strategy changes, budget changes, structural changes, and — critically for a resold or purchased account — the timestamp of any admin/access changes, since that tells you when the account actually changed hands versus when the listing said it did).
 
 2. Map account structure and flag anti-patterns before looking at performance numbers, so structural judgment isn't biased by which campaigns happen to be winning right now. On Google: count campaigns per bid strategy type, check for keyword-level Target CPA/ROAS orphaned under a Max Conversions campaign, check Search + PMax overlap, and check ad group keyword counts (>20-30 per ad group is a relevance-dilution smell). On Meta: check audience overlap across ad sets in the same campaign, CBO vs. ad-set budget adoption, and creative count per ad set (fewer than 3-4 active creatives risks fatigue). On Microsoft Advertising: check campaign types (Search, Audience, Shopping, Performance Max), bid strategies, and Search + PMax overlap the same way you would on Google. On TikTok: check Smart Performance Campaign vs. manual bidding mix, audience overlap across ad groups in the same campaign, Spark Ads vs. non-boosted post usage, and creative count per ad group (TikTok's algorithm is even more creative-hungry than Meta's — fewer than 3-5 active creatives per ad group is an under-exploration flag).
 
-3. Audit conversion tracking end to end — this is usually where the real story is, because a wasted-spend or "underperforming" verdict built on broken tracking is worthless. Check: is the primary conversion action still firing (last-fired timestamp, not just "enabled" status)? Is it counting the intended event, not duplicating it? For Meta, check pixel + CAPI deduplication and event match quality. For TikTok, check TikTok Pixel + Events API deduplication status and event match rate — a low match rate silently degrades optimization the same way a low Meta match quality score does, and it's a common finding on an acquired account where the pixel was set up by a prior owner who is no longer reachable to fix it. Where GA4 is available, cross-check platform-reported conversion volume against GA4 session/event volume for the same date range; a wide, unexplained gap (rule of thumb: >20-30% divergence beyond normal attribution-window differences) is a flag to investigate, not a proven bug. Never treat a call-tracking number that differs from the public business number as a tracking defect. Primary conversions for most Netembark clients are calls, form submissions, and booked consults — do not score the account on page views or soft clicks.
-   **GA4, if needed:** use Composio's Google Analytics toolkit (`GOOGLE_ANALYTICS_RUN_REPORT`) or the Google Analytics connector when the client's GA4 property is visible to the connection. If it is not, say so and continue with platform-only numbers (or ask the owner to connect it) — do not send anyone to sign up or change connections yourself.
+3. Audit conversion tracking end to end — this is usually where the real story is, because a wasted-spend or "underperforming" verdict built on broken tracking is worthless. Check: is the primary conversion action still firing (last-fired timestamp, not just "enabled" status)? Is it counting the intended event, not duplicating it? For Meta, check pixel + CAPI deduplication and event match quality. For TikTok, check TikTok Pixel + Events API deduplication status and event match rate — a low match rate silently degrades optimization the same way a low Meta match quality score does, and it's a common finding on an acquired account where the pixel was set up by a prior owner who is no longer reachable to fix it. Where GA4 is available, cross-check platform-reported conversion volume against GA4 session/event volume for the same date range; a wide, unexplained gap (rule of thumb: >20-30% divergence beyond normal attribution-window differences) is a flag to investigate, not a proven bug. Never treat a call-tracking number that differs from the public business number as a tracking defect. Primary conversions for most lead-generation clients are calls, form submissions, and booked consults — do not score the account on page views or soft clicks.
+   **GA4, if needed:** use a Google Analytics connection or the GA4 Data API when the client's GA4 property is visible to the connection. If it is not, say so and continue with platform-only numbers (or ask the owner to connect it) — do not send anyone to sign up or change connections yourself.
 
-3a. Composio has no one-call tracking audit, so build the tracking read from live data. For Google Ads, run GAQL on `conversion_action` (status, category, counting_type, primary_for_goal, include_in_conversions_metric) plus daily conversions segmented by `segments.conversion_action` over the last 30 days, to see whether each primary action is still recording and whether any is double-counted. For Meta (once connected), use `METAADS_LIST_AD_ACCOUNT_PIXELS` and `METAADS_GET_PIXEL_EVENT_STATS`. Say plainly which checks the API can't make (for example a tag's last-fired time or Meta event match quality) and mark them for a UI check.
+3a. There is usually no one-call tracking audit, so build the tracking read from live data. For Google Ads, run GAQL on `conversion_action` (status, category, counting_type, primary_for_goal, include_in_conversions_metric) plus daily conversions segmented by `segments.conversion_action` over the last 30 days, to see whether each primary action is still recording and whether any is double-counted. For Meta (once connected), list the ad account's pixels and read their event stats. Say plainly which checks the API can't make (for example a tag's last-fired time or Meta event match quality) and mark them for a UI check.
 
 4. Pull 90-day (or longest-available) performance by campaign, ad group/ad set, and where relevant search-term/placement level, and identify wasted spend with evidence, not intuition: search terms or placements with spend above a threshold you set (default: 2x the account's average cost-per-conversion) and zero conversions in the window; campaigns/ad groups with no spend at all in 30+ days; and audience or placement exclusions that were never applied despite obviously irrelevant traffic showing up in reports. State the dollar amount each finding represents over the lookback window, and do not extrapolate a monthly or annual projection beyond the actual observed window.
 
@@ -92,7 +96,7 @@ Use when you're inheriting an account you (or your agency) didn't build — new 
 
 - Success: full audit produced covering all four required sections (structure, tracking health, wasted spend, quick wins) with evidence citations, delivered as a draft for the client/account owner to review — no changes made to the live account
 - No-op / thin data: fewer than 30 days of account history available — audit still runs but every section is labeled "low-confidence, thin sample" and the report recommends re-running after more data accumulates
-- Blocked: Composio connection to the ad account fails, account access is read-only/insufficient to see conversion action configuration or change history, the account has zero campaigns/no spend history to audit, or — for an acquired account — ownership/access transfer is confirmed incomplete (prior owner still holds admin access), in which case the audit stops and flags the ownership issue as the priority to resolve before anything else
+- Blocked: the connection to the ad account fails, account access is read-only/insufficient to see conversion action configuration or change history, the account has zero campaigns/no spend history to audit, or — for an acquired account — ownership/access transfer is confirmed incomplete (prior owner still holds admin access), in which case the audit stops and flags the ownership issue as the priority to resolve before anything else
 - Needs-approval: any quick win identified during the audit is a proposal only — this skill never executes a fix, pause, budget change, or exclusion; those require a separate, explicitly approved action after the client reviews the audit
 
 ## Approval boundaries

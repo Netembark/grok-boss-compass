@@ -84,7 +84,7 @@ Every new site, redesign and landing page follows all of these steps. Add each p
     - Status is never shown by color alone: errors pair a red border with an icon and text, and the current menu item is marked by weight or underline as well as color.
     - Test: Lighthouse Accessibility 100 plus an axe scan with zero serious/critical issues, a keyboard-only pass, and a quick screen-reader pass (VoiceOver or NVDA). Note any items needing the client (video captions, PDF documents) in the launch report.
     - Don't install accessibility "overlay" widgets as a substitute; fix the code.
-39b. No cookie pop-up (the owner, Dec 2026, replaces the Nov 18 pop-up rule): Netembark-built sites and landing pages show NO cookie consent banner or pop-up. Instead, the Privacy Policy gets a plain "Cookies and tracking" section that names the tools used (for example Google Tag Manager, Google Analytics 4, Google Ads), what they collect, and how visitors can opt out through browser settings or Google's ad settings. Don't set a Consent Mode "denied" default that would block tracking without a banner. Confirm the conversion tags fire on the live site.
+39b. Cookie consent: follow the consent law that applies to the site's visitors (a consent banner is required in many regions). Where the business has decided, with that in mind, not to show a banner, the Privacy Policy gets a plain "Cookies and tracking" section that names the tools used (for example Google Tag Manager, Google Analytics 4, Google Ads), what they collect, and how visitors can opt out through browser settings or Google's ad settings. Don't set a Consent Mode "denied" default that would block tracking without a banner. Confirm the conversion tags fire on the live site.
 40. Confirm GA4, Google Tag Manager, Search Console and conversion tracking (calls, forms, purchases) all fire correctly after the changes.
 
 ## Phase 9: Validate and submit
@@ -106,3 +106,14 @@ Every new site, redesign and landing page follows all of these steps. Add each p
 - Work on staging first, then push to live.
 - No site or landing page launches without passing step 39 (ADA / WCAG 2.2 AA) and step 39b (no cookie pop-up; cookies explained in the Privacy Policy).
 - Call tracking numbers that differ across a site and its listings are intentional for some clients (e.g. car dealers); don't treat them as NAP errors.
+
+## Customize for your business
+
+Set these before using the skill (or ask the user). Where this skill refers to "house rules", "your policy" or "the owner", use these values:
+- **Brand name and spelling**, and who the work is prepared by.
+- **Approval owner:** who must approve anything before it is published, sent, or changed on a live site or account.
+- **CTA destination:** where calls to action point in your own marketing. Client work always uses the client's approved pages.
+- **Public pricing policy:** whether prices may appear in public copy.
+- **Approved claims:** credentials, awards, partner badges and benchmark figures you can prove, with their exact wording.
+- **Approved tools:** which image, video and AI services may be used, and for which kinds of work.
+- **Reporting time zone.**

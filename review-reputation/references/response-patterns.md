@@ -1,6 +1,6 @@
 # Review replies
 
-Adapted from github.com/anthropics/knowledge-work-plugins (small-business, review-reputation; Apache-2.0), shortened and changed for Netembark's client work. The sample replies use placeholders. Don't reuse their wording or any detail in them as fact.
+Adapted from github.com/anthropics/knowledge-work-plugins (small-business, review-reputation; Apache-2.0), shortened and changed for agency client work. The sample replies use placeholders. Don't reuse their wording or any detail in them as fact.
 
 Every reply is a draft for approval. A public reply can't be taken back. Draft in the client's own voice (see brand-voice-profile) and keep it under 60 words, since a long reply reads as arguing.
 

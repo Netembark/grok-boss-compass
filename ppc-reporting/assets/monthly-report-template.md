@@ -10,7 +10,7 @@
 |---|---:|---:|---:|---:|---:|---:|
 | [Platform] | [Value] | [Value] | [Value] | [Value] | [Value] | [Value] |
 
-State attribution windows, currencies, and timezones (report times in America/New_York unless an account timezone is called out). Keep platform-reported results separate when their attribution models are not comparable. For most Netembark clients the primary result is calls, form submissions, and booked consults, not page views or soft clicks.
+State attribution windows, currencies, and timezones (report times in your reporting time zone unless an account timezone is called out). Keep platform-reported results separate when their attribution models are not comparable. For most lead-generation clients the primary result is calls, form submissions, and booked consults, not page views or soft clicks.
 
 ## What changed
 

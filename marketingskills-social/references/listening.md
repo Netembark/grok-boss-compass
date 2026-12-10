@@ -202,7 +202,7 @@ LinkedIn and X don't expose useful public APIs, but you can drive a real browser
 | LinkedIn | Sales Navigator (saved searches), Taplio (engagement) |
 | X | TweetDeck/X Pro (saved columns), Typefully, Taplio, Tweet Hunter |
 
-**X through Grok.** Grok-based agents (Grok Bot, or your own agent on xAI's API, which offers X search as a tool) can search and read X directly, with no browser session. Check xAI's current docs for the tool name, limits, and pricing. Uses that fit the loops in this skill:
+**X through Grok.** Grok-based agents (for example an agent on xAI's API, which offers X search as a tool) can search and read X directly, with no browser session. Check xAI's current docs for the tool name, limits, and pricing. Uses that fit the loops in this skill:
 
 | Job | Query shape | Cadence |
 |---|---|---|

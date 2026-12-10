@@ -16,7 +16,7 @@ Adapted from github.com/alexsmedile/hormozi-skills (MIT, (c) 2026 Alessandro Sme
 # Notes for this setup
 - Unofficial. Use the frameworks (value equation, value stack, guarantee design) as working methods only.
 - Never copy, quote, or closely paraphrase text from Hormozi's books into a manuscript, guidebook, lead magnet, or post.
-- Do not invent results, testimonials, or guarantees. netembark.com copy never mentions pricing. 12–16% is an average, never a guarantee.
+- Do not invent results, testimonials, or guarantees. Keep prices out of public site copy if the business's pricing policy says so (see Customize for your business). Treat any conversion-rate benchmark as an average, never a guarantee.
 
 # Value-equation levers (merged from 4 removed skills)
 Value = (dream outcome × perceived likelihood) ÷ (time delay × effort and sacrifice). After drafting the offer, run whichever lever fits the problem. Full steps are in `$SKILL_FILES/hormozi-skills/skills/<folder>/SKILL.md`.
@@ -26,7 +26,7 @@ Value = (dream outcome × perceived likelihood) ÷ (time delay × effort and sac
 - **Package:** group the parts into a named system ("3-Step …") instead of a flat list.
 - **Frame:** turn features into outcomes, content into results and effort into ease.
 - **Stack:** order the parts as core, then tools, then support, then bonuses.
-- **Anchor:** compare to the alternative (hiring, DIY time, cost of doing nothing). On netembark.com, anchor on time and outcomes, never on prices.
+- **Anchor:** compare to the alternative (hiring, DIY time, cost of doing nothing). Where public pricing is off-limits, anchor public copy on time and outcomes, never on prices.
 - **Show contrast:** before vs after, slow vs fast.
 - **Name the hidden value:** spell out the time saved and the mistakes avoided.
 
@@ -49,12 +49,23 @@ Value = (dream outcome × perceived likelihood) ÷ (time delay × effort and sac
 
 Guardrails:
 - Don't invent results, testimonials or guarantees.
-- Don't put pricing on netembark.com.
-- 12–16% is an average, never a guarantee.
-- Use "Google Premier Partner 2016–2023, verified Google Partner today".
+- Follow the pricing policy for public copy.
+- Describe partner badges and certifications exactly as currently held.
 - Never copy book text.
+
+
+## Customize for your business
+
+Set these before using the skill (or ask the user). Where this skill refers to "house rules", "your policy" or "the owner", use these values:
+- **Brand name and spelling**, and who the work is prepared by.
+- **Approval owner:** who must approve anything before it is published, sent, or changed on a live site or account.
+- **CTA destination:** where calls to action point in your own marketing. Client work always uses the client's approved pages.
+- **Public pricing policy:** whether prices may appear in public copy.
+- **Approved claims:** credentials, awards, partner badges and benchmark figures you can prove, with their exact wording.
+- **Approved tools:** which image, video and AI services may be used, and for which kinds of work.
+- **Reporting time zone.**
 
 ## Platform notes: path placeholders
 
-- `$SKILL_FILES` is the folder that holds local clones of the upstream projects this skill wraps (named in its Source line). Netembark's bots keep them in one folder in their own environment. On another platform, clone the upstream repo named in the Source line and point `SKILL_FILES` at its parent folder. If you cannot get the upstream files, the guidance in this file still applies, but the helper scripts and long reference texts are not included in this repository.
+- `$SKILL_FILES` is the folder that holds local clones of the upstream projects this skill wraps (named in its Source line). On another platform, clone the upstream repo named in the Source line and point `SKILL_FILES` at its parent folder. If you cannot get the upstream files, the guidance in this file still applies, but the helper scripts and long reference texts are not included in this repository.
 - `<project-dir>` is any persistent folder where you keep work files, and `<skills-dir>` is the folder where these skills are installed.

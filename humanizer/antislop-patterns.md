@@ -3,7 +3,7 @@
 Condensed from github.com/miqdadbadjuber/anti-slop (MIT), skill `antislop-copywriting`. Each entry: the tell, then the fix. Use it with humanizer's own pattern list. Look for clusters, not single tells. Never add a fact, name, number, date, quote or citation that isn't in the source text.
 
 
-Examples are illustrations of the fix, not Netembark copy. Don't reuse their wording or any numbers or product details they mention.
+Examples are illustrations of the fix, not approved copy. Don't reuse their wording or any numbers or product details they mention.
 
 ## Tone & Voice
 

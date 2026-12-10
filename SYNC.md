@@ -11,11 +11,13 @@ Repository: https://github.com/Netembark/grok-boss-compass (private, GitHub acco
 
 ## Portability edits (repo copy only)
 
+Skill-specific Netembark rules were removed in the repo copy on Dec 10, 2026, in 40 skills (owner-approval wording tied to one person, netembark.com and brand-spelling rules, pricing and fee policies, badge and benchmark wording, connector setup, approved-tool rules and client disguises). Rules that are good general practice were kept in generic words, and skills that need company context got a "Customize for your business" section. The live bot skills keep the Netembark rules, so never copy the live versions over these files; merge real method changes by hand.
+
 The repo copy differs from the live bot skills in these ways, so a plain overwrite would undo them:
 
 - Paths: `/home/box/skill-files/` is written `$SKILL_FILES/`, `/workspace/` is `<project-dir>/`, and the bots' skills folder is `<skills-dir>/`.
 - The owner's first name is written "the owner".
-- Connector namespaces (`user-Composio`, `user-Adspirer`, `user-Canva`, `user-OpenSEO`) are written generically; "Netembark setup" sections are headed "Platform notes".
+- Connector and MCP namespace names are written generically.
 - Nested `SKILL.md` files are renamed (`UPSTREAM-SKILL.md`, and `MODE.md` in `youtube-channel/modes/`), so skill scanners do not register them as extra skills.
 - `taste-design/references/` and `google-ads-account-diagnostics/references/` hold copies of two small Apache-2.0 helper files that live outside the skill folders on the bot machine.
 - `marketingskills-social` and `marketingskills-ai-seo` each had one section moved to `references/` to stay under 500 lines.

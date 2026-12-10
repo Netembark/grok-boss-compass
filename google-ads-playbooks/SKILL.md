@@ -19,7 +19,7 @@ Twelve repeatable tasks for Google Ads accounts. Pick the section that matches t
 - **Negatives.** Skip brand terms, competitor-doctor or competitor-business names, and town or city names unless told otherwise. Prefer phrase match. Show the full list for approval before anything is added.
 - **New campaigns** are built paused or as drafts and never enabled without approval.
 - **Report options.** Some clients' reports must leave out spend, CPC, cost, CPA and budget. The requester can say so; honor it in every table, chart and sentence.
-- **Access.** Google Ads API (GAQL) first; Composio Google Ads actions when the API connection fails, expires or is rate limited. Use only actions that are actually available. Never print tokens or secrets. Competitor research uses the Google Ads Transparency Center.
+- **Access.** Google Ads API (GAQL) first; another approved connector's Google Ads actions when the API connection fails, expires or is rate limited. Use only actions that are actually available. Never print tokens or secrets. Competitor research uses the Google Ads Transparency Center.
 - **Call conversions.** The v26 API cannot create AD_CALL conversions, and GAQL does not return Google's newer "AI-qualified call leads" calls-from-ads actions. Before saying a call conversion is missing, check Goals > Conversions in the UI.
 - **Dates and time.** Default windows exclude today. State the date range and the account time zone in every output.
 - **Output style.** Plain English for a non-technical owner. Lead with findings and recommended actions, then the evidence. No filler, no hype, no jargon without a one-line explanation.

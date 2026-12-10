@@ -447,9 +447,20 @@ Visual or structured representation of how content interconnects.
 - **social**: For social media content, content atomization, and repurposing execution
 - **launch**: For the ORB channel-type playbook and launch-day distribution
 
-## Netembark rules for this skill
+## House rules for this skill
 - Planning only. Publishing, scheduling and live site edits need the owner's OK and follow website-change-guard.
 - Never recommend doorway pages, mass city or "service in [town]" pages, or keyword stuffing. Topic clusters must each answer a real customer question.
 - Use real data (Search Console, Analytics, the client's own sales calls and reviews) for topic priority. Label anything else as an assumption, and never invent search volumes.
-- Netembark's own content points CTAs to netembark.com and carries no pricing. Client content uses that client's approved pages.
+- Your own content points CTAs to your chosen destination and follows your pricing policy. Client content uses that client's approved pages.
 - For audits use claude-seo or new-account-seo-audit. For writing use marketingskills-copywriting and humanizer. For social calendars use marketingskills-social.
+
+## Customize for your business
+
+Set these before using the skill (or ask the user). Where this skill refers to "house rules", "your policy" or "the owner", use these values:
+- **Brand name and spelling**, and who the work is prepared by.
+- **Approval owner:** who must approve anything before it is published, sent, or changed on a live site or account.
+- **CTA destination:** where calls to action point in your own marketing. Client work always uses the client's approved pages.
+- **Public pricing policy:** whether prices may appear in public copy.
+- **Approved claims:** credentials, awards, partner badges and benchmark figures you can prove, with their exact wording.
+- **Approved tools:** which image, video and AI services may be used, and for which kinds of work.
+- **Reporting time zone.**

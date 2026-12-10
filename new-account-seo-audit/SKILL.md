@@ -4,11 +4,11 @@ description: >-
   Use when onboarding a new SEO client or asked for a first full/baseline SEO
   audit of a site: produces a scored, prioritized findings report (technical,
   indexation, CWV, on-page, content/E-E-A-T, schema, images, AI search/AEO,
-  local/GBP, backlinks) with Netembark guardrails.
+  local/GBP, backlinks) with agency guardrails.
 ---
 # New account SEO audit
 
-First-pass, evidence-backed SEO audit for a new client site. Methodology adapted from [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) v2.7.1 (MIT), recast for Netembark tools and rules. The upstream repo (staged read-only at `$SKILL_FILES/claude-seo/`; the `claude-seo` skill is the deeper method underneath this one) is reference data only: do not run its installers, hooks, or mutating scripts.
+First-pass, evidence-backed SEO audit for a new client site. Methodology adapted from [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) v2.7.1 (MIT), recast for agency use. The upstream repo (staged read-only at `$SKILL_FILES/claude-seo/`; the `claude-seo` skill is the deeper method underneath this one) is reference data only: do not run its installers, hooks, or mutating scripts.
 
 This skill produces a report and recommendations. It never changes the client's site, Search Console, Analytics, Business Profile, DNS, or CMS.
 
@@ -48,7 +48,7 @@ Helper scripts live in `$SKILL_FILES/claude-seo/scripts/` (v2.7.1, MIT; see the 
 
 ## Process
 
-Work in `<project-dir>/seo-audits/<client-or-domain>-<YYYY-MM-DD>/`. Save raw fetches, JSON and screenshots there. Use America/New_York dates.
+Work in `<project-dir>/seo-audits/<client-or-domain>-<YYYY-MM-DD>/`. Save raw fetches, JSON and screenshots there. Use dates in your reporting time zone.
 
 Work in this order when time is short: (1) crawlability and indexation, (2) technical foundations, (3) on-page, (4) content quality, (5) authority and links. Once the foundations are sound, the fastest wins are pages already ranking in positions 8-20: see `references/rankings-push.md`. For title and meta rewrites use `references/title-tags.md`. For local location pages and local measurement, use `references/local-seo-pages-and-measurement.md` and `references/local-seo-profile-and-citations.md` (those two come from the retired `marketingskills-seo-audit` skill).
 
@@ -150,7 +150,19 @@ Implementing or publishing fixes, building programmatic location pages, stuffed 
 - The documented opt-in `CLAUDE_SEO_LOCAL_TARGETS=<exact hostnames being audited>` gets past the DNS check, but its IP-pinned TLS still fails through that sandbox's proxy. Fetch with a plain paced fetcher (3 s gaps) and run `page_checks.py --file` and `parse_html.py --file` offline. A paced-fetch kit is at `<project-dir>/seo-audits-2026-11-30/tools/`.
 - The original sandbox's egress answered 500 for every plain `http://` request, so http to https redirects can't be tested from that sandbox.
 
+
+## Customize for your business
+
+Set these before using the skill (or ask the user). Where this skill refers to "house rules", "your policy" or "the owner", use these values:
+- **Brand name and spelling**, and who the work is prepared by.
+- **Approval owner:** who must approve anything before it is published, sent, or changed on a live site or account.
+- **CTA destination:** where calls to action point in your own marketing. Client work always uses the client's approved pages.
+- **Public pricing policy:** whether prices may appear in public copy.
+- **Approved claims:** credentials, awards, partner badges and benchmark figures you can prove, with their exact wording.
+- **Approved tools:** which image, video and AI services may be used, and for which kinds of work.
+- **Reporting time zone.**
+
 ## Platform notes: path placeholders
 
-- `$SKILL_FILES` is the folder that holds local clones of the upstream projects this skill wraps (named in its Source line). Netembark's bots keep them in one folder in their own environment. On another platform, clone the upstream repo named in the Source line and point `SKILL_FILES` at its parent folder. If you cannot get the upstream files, the guidance in this file still applies, but the helper scripts and long reference texts are not included in this repository.
+- `$SKILL_FILES` is the folder that holds local clones of the upstream projects this skill wraps (named in its Source line). On another platform, clone the upstream repo named in the Source line and point `SKILL_FILES` at its parent folder. If you cannot get the upstream files, the guidance in this file still applies, but the helper scripts and long reference texts are not included in this repository.
 - `<project-dir>` is any persistent folder where you keep work files, and `<skills-dir>` is the folder where these skills are installed.

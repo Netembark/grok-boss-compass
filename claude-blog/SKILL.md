@@ -21,9 +21,21 @@ Adapted from github.com/AgriciDaniel/claude-blog (MIT, (c) 2025-2026 AgriciDanie
 - Do not publish, deploy, or sync tags/categories to a live WordPress or other CMS without the author's explicit OK.
 - Skip `blog-google` and `blog-notebooklm` unless the author explicitly authorizes credentialed Google access this turn.
 - Paid Gemini, DataForSEO, or similar API calls need explicit consent first.
-- Calls to action point to netembark.com. Site copy never mentions pricing. Treat 12–16% as an average, never a guarantee. Never invent quotes or results.
+- Calls to action point to the site owner's chosen destination (see Customize for your business). Keep prices out of public site copy if the business's pricing policy says so (see Customize for your business). Treat any conversion-rate benchmark as an average, never a guarantee. Never invent quotes or results.
+
+
+## Customize for your business
+
+Set these before using the skill (or ask the user). Where this skill refers to "house rules", "your policy" or "the owner", use these values:
+- **Brand name and spelling**, and who the work is prepared by.
+- **Approval owner:** who must approve anything before it is published, sent, or changed on a live site or account.
+- **CTA destination:** where calls to action point in your own marketing. Client work always uses the client's approved pages.
+- **Public pricing policy:** whether prices may appear in public copy.
+- **Approved claims:** credentials, awards, partner badges and benchmark figures you can prove, with their exact wording.
+- **Approved tools:** which image, video and AI services may be used, and for which kinds of work.
+- **Reporting time zone.**
 
 ## Platform notes: path placeholders
 
-- `$SKILL_FILES` is the folder that holds local clones of the upstream projects this skill wraps (named in its Source line). Netembark's bots keep them in one folder in their own environment. On another platform, clone the upstream repo named in the Source line and point `SKILL_FILES` at its parent folder. If you cannot get the upstream files, the guidance in this file still applies, but the helper scripts and long reference texts are not included in this repository.
+- `$SKILL_FILES` is the folder that holds local clones of the upstream projects this skill wraps (named in its Source line). On another platform, clone the upstream repo named in the Source line and point `SKILL_FILES` at its parent folder. If you cannot get the upstream files, the guidance in this file still applies, but the helper scripts and long reference texts are not included in this repository.
 - `<project-dir>` is any persistent folder where you keep work files, and `<skills-dir>` is the folder where these skills are installed.

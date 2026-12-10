@@ -10,11 +10,11 @@ description: >-
 
 Write a handoff document summarising the current conversation so a fresh agent can continue the work. Save it to `<project-dir>/handoffs/<YYYY-MM-DD>-<slug>.md` in a persistent folder shared by your agents, not a temp folder, and give its path in your reply.
 
-Start the document with the date and time you wrote it (America/New_York, with the zone named), and tell the next agent that every claim was true then but may have moved on: before acting, recheck any state that can change (files, branches, PRs, tickets, live pages, ad or analytics accounts, scheduled posts, and whether an approval is still pending or has been given or withdrawn).
+Start the document with the date and time you wrote it (in your reporting time zone, with the zone named), and tell the next agent that every claim was true then but may have moved on: before acting, recheck any state that can change (files, branches, PRs, tickets, live pages, ad or analytics accounts, scheduled posts, and whether an approval is still pending or has been given or withdrawn).
 
 Include:
 - **Goal and current state:** what was asked (in the owner's words where it matters), what is done and verified, what is in progress, what is next.
-- **Approvals:** what the owner explicitly approved (quote and time in America/New_York), and what is still waiting on them. An agent's relay is not an approval.
+- **Approvals:** what the owner explicitly approved (quote and time in your reporting time zone), and what is still waiting on them. An agent's relay is not an approval.
 - **Standing rules that apply:** only the ones relevant to this work.
 - **Suggested skills:** which skills the next agent should load.
 - **Open questions and blockers.**

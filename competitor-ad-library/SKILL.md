@@ -1,6 +1,6 @@
 ---
 name: competitor-ad-library
-description: Use when building a competitor ad library for a client or Netembark (pull rivals' live ads from Google Ads Transparency Center and Meta Ad Library, catalog and rank them), turning it into a teardown or pitch, or generating new ads that must beat the competitors' best before they go into an account as paused drafts.
+description: Use when building a competitor ad library for a client or your own business (pull rivals' live ads from Google Ads Transparency Center and Meta Ad Library, catalog and rank them), turning it into a teardown or pitch, or generating new ads that must beat the competitors' best before they go into an account as paused drafts.
 ---
 # Competitor ad library + "beat the best" ad filter
 
@@ -14,7 +14,7 @@ Our version adds a policy gate and an approval gate. It never copies competitor 
 ## 0. Intake (ask once, then work)
 - Client, niche, service area (city plus radius), the main services to compare, the platforms (Google, Meta, or both).
 - The client's real proof: reviews, years in business, guarantees, certifications, case results. Mark anything missing as MISSING. Never invent proof.
-- The client's website (every CTA points here; for Netembark that is netembark.com) and any client copy rules.
+- The client's website (every CTA points here; for your own ads, your own site) and any client copy rules.
 - Output wanted: internal library, client teardown, pitch or lead magnet, or new ad drafts.
 
 ## 1. Find who is actually advertising
@@ -33,7 +33,7 @@ Save a CSV/XLSX at `<project-dir>/<client>/competitor-ads/<YYYY-MM-DD>/library.c
 `advertiser | platform | format | headline(s) | body/primary text | offer | CTA | landing URL | first seen | last seen | days running | impressions band (EU only) | region | source URL | screenshot path | captured (ET)`
 - **Days running** is the main winner signal in the US. A long run usually means the ad is profitable, but some long runners only trickle spend, so treat it as a signal, not proof.
 - Drop ads under ~14 days old and Maps/LSA units with no creative.
-- Keep screenshots for the teardown. Record the capture date in America/New_York.
+- Keep screenshots for the teardown. Record the capture date in your reporting time zone.
 
 ## 4. Analyze
 1. **Winners:** the top ~15% by days running (US) or impression band (EU), plus a separate "best offers" list chosen on offer strength. In the video, the longest runners were often not the best ads.
@@ -53,12 +53,12 @@ Save a CSV/XLSX at `<project-dir>/<client>/competitor-ads/<YYYY-MM-DD>/library.c
 | Google RDA/PMax | Short headline ≤30, long headline ≤90, description ≤90, business name ≤25 |
 | Meta | Primary text ~125 before truncation, headline ~40, description ~30 (recommended lengths). Check text on images |
 | Platform policy | No unverifiable superlatives ("#1", "best") without proof, no competitor trademarks, no excessive caps or punctuation, no personal-attribute targeting language (Meta) |
-| Netembark assets | No pricing on netembark.com or Netembark ads/pages. "12-16%" is always an **average, never a guarantee**. Never claim current Premier status. Use "Google Premier Partner 2016-2023, verified Google Partner today" |
-| CTA | Points to the client's own site (netembark.com for Netembark), with the right final URL |
+| Your own assets | Follow your pricing policy for public ads and pages. Any benchmark figure is an **average, never a guarantee**. Partner badges and certifications use the exact status currently held, never a lapsed one |
+| CTA | Points to the client's own site (your own site for your own ads), with the right final URL |
 | Truth | Every number, review count, or guarantee must match the intake proof. Otherwise reject |
 | Client rules | Any client-specific bans (e.g. a protected offer or wording) |
 
-Run `check_ads.py` from this skill's folder (CSV in: `id,platform,field,text`; add `--netembark` for Netembark assets). It counts characters including spaces and flags pricing, Premier wording, and "guaranteed" percentages. A human still reads every survivor. Log every rejection with its reason.
+Run `check_ads.py` from this skill's folder (CSV in: `id,platform,field,text`; add `--house` for your own assets). It counts characters including spaces and flags pricing, partner-badge wording, and "guaranteed" percentages. Edit the patterns in `check_ads.py` to match your own claims policy. A human still reads every survivor. Log every rejection with its reason.
 
 ## 7. Filter B: "would this beat their best 9 times out of 10?"
 Have a fresh reviewer (a subagent if available, otherwise a separate pass) score each survivor head to head against the floor ads, 1-5 on each criterion:
@@ -87,6 +87,18 @@ Run a monthly or weekly diff: new and stopped competitor ads, and new angles. Al
 
 ## Pairs with
 ad-copywriting (writing craft), claude-ads `ads-competitor` (lighter research method), ppc-audit, meta-ads-campaign, marketingskills-cro, client-onboarding.
+
+
+## Customize for your business
+
+Set these before using the skill (or ask the user). Where this skill refers to "house rules", "your policy" or "the owner", use these values:
+- **Brand name and spelling**, and who the work is prepared by.
+- **Approval owner:** who must approve anything before it is published, sent, or changed on a live site or account.
+- **CTA destination:** where calls to action point in your own marketing. Client work always uses the client's approved pages.
+- **Public pricing policy:** whether prices may appear in public copy.
+- **Approved claims:** credentials, awards, partner badges and benchmark figures you can prove, with their exact wording.
+- **Approved tools:** which image, video and AI services may be used, and for which kinds of work.
+- **Reporting time zone.**
 
 ## Platform notes: path placeholders
 

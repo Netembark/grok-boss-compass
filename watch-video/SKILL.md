@@ -12,7 +12,7 @@ Turns a video URL or local file into an answer, either from Gemini (it watches t
 
 ## Setup (done once per environment)
 - `SKILL_DIR=$SKILL_FILES/claude-video/skills/watch`; always `export PATH=$HOME/.local/bin:$PATH` first (yt-dlp is in pipx).
-- Gemini engine is enabled (owner approved, key in env `GEMINI_API_KEY`; never print it). Config: `~/.config/watch/.env`.
+- Gemini engine is enabled (only with the owner's approval; key in env `GEMINI_API_KEY`; never print it). Config: `~/.config/watch/.env`.
 - Preflight: `python3 "$SKILL_DIR/scripts/setup.py" --json`.
 
 ## Which engine
@@ -39,5 +39,5 @@ Local options: `--detail transcript|efficient|balanced|token-burner`, `--start M
 
 ## Platform notes: path placeholders
 
-- `$SKILL_FILES` is the folder that holds local clones of the upstream projects this skill wraps (named in its Source line). Netembark's bots keep them in one folder in their own environment. On another platform, clone the upstream repo named in the Source line and point `SKILL_FILES` at its parent folder. If you cannot get the upstream files, the guidance in this file still applies, but the helper scripts and long reference texts are not included in this repository.
+- `$SKILL_FILES` is the folder that holds local clones of the upstream projects this skill wraps (named in its Source line). On another platform, clone the upstream repo named in the Source line and point `SKILL_FILES` at its parent folder. If you cannot get the upstream files, the guidance in this file still applies, but the helper scripts and long reference texts are not included in this repository.
 - `<project-dir>` is any persistent folder where you keep work files, and `<skills-dir>` is the folder where these skills are installed.

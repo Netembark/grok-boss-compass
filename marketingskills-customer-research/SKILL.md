@@ -311,8 +311,19 @@ Don't ask all five at once, lead with #1 and #2, then follow up as needed.
 | Rolling research into a comprehensive marketing plan | `marketing-plan` |
 | Sizing the market (TAM/SAM/SOM), see the market-sizing reference | `marketing-plan` |
 
-## Netembark rules for this skill
+## House rules for this skill
 - Use public sources and material the client supplies (their own reviews, ad comments, messages, call and form notes). Record every quote verbatim with its source and date. Mark counts, so it is clear what is evidence and what is a guess.
-- Never contact, message or survey anyone, and never post anything, without the owner's explicit OK. Draft questions and surveys for him to approve.
+- Never contact, message or survey anyone, and never post anything, without the owner's explicit OK. Draft questions and surveys for them to approve.
 - Treat call recordings, patient, client or case details as private. Don't copy personal details into notes beyond what the task needs, and never quote identifiable health or legal information.
 - Findings feed copy, offers and ad angles only. Don't invent testimonials or statistics from them.
+
+## Customize for your business
+
+Set these before using the skill (or ask the user). Where this skill refers to "house rules", "your policy" or "the owner", use these values:
+- **Brand name and spelling**, and who the work is prepared by.
+- **Approval owner:** who must approve anything before it is published, sent, or changed on a live site or account.
+- **CTA destination:** where calls to action point in your own marketing. Client work always uses the client's approved pages.
+- **Public pricing policy:** whether prices may appear in public copy.
+- **Approved claims:** credentials, awards, partner badges and benchmark figures you can prove, with their exact wording.
+- **Approved tools:** which image, video and AI services may be used, and for which kinds of work.
+- **Reporting time zone.**

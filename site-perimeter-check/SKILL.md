@@ -10,7 +10,7 @@ Adapted from github.com/affaan-m/ecc (MIT)
 
 # Site perimeter check (passive, our own sites only)
 
-A short pre-launch and hardening check for sites Netembark builds or hosts. It complements `security-audit` (source code review) and the HTTPS/HSTS line in `new-account-seo-audit`. Passing it does not mean the site is secure; it only covers what a normal visitor's browser can see plus what is in our own deploy files.
+A short pre-launch and hardening check for sites you build or host. It complements `security-audit` (source code review) and the HTTPS/HSTS line in `new-account-seo-audit`. Passing it does not mean the site is secure; it only covers what a normal visitor's browser can see plus what is in our own deploy files.
 
 ## Scope and safety (read first)
 

@@ -26,7 +26,7 @@ Adapted from youtube-agent-skill by Jake Schincariol (https://github.com/jakesch
 | `yt-audit` | A whole-channel audit ending in ONE fix |
 
 ## Voice
-Every mode reads a voice file. The template is `templates/voice.md`. Keep one voice file per channel in `<project-dir>/youtube/voice/<channel>.md` (for example `netembark.md`), filled in from the channel's own videos. Write it before first use.
+Every mode reads a voice file. The template is `templates/voice.md`. Keep one voice file per channel in `<project-dir>/youtube/voice/<channel>.md` (for example `my-channel.md`), filled in from the channel's own videos. Write it before first use.
 
 ## Rules
 - These modes write; nothing gets published, uploaded or replied to without the owner's explicit OK. Comment replies are drafts.

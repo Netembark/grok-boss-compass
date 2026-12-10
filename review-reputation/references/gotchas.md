@@ -1,6 +1,6 @@
 # Gotchas: review-reputation
 
-Adapted from github.com/anthropics/knowledge-work-plugins (small-business, review-reputation; Apache-2.0), trimmed to the parts that apply to Netembark's client work.
+Adapted from github.com/anthropics/knowledge-work-plugins (small-business, review-reputation; Apache-2.0), trimmed to the parts that apply to agency client work.
 
 - **Posting without approval.** A reply is permanent, public and attributed to the client by name. Draft, show each one beside its review, and post only what is approved, one at a time.
 - **Blending rating averages across platforms.** Google's 4.3 and Yelp's 4.0 describe different reviewer pools. Report each separately with its review count, for example "Google: 4.3 (34 reviews). Yelp: 4.0 (11 visible). Different pools, not averaged."

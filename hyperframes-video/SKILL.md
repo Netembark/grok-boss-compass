@@ -42,10 +42,22 @@ Source repo (read the files, don't run install scripts): `$SKILL_FILES/hyperfram
 - Change the first Guardrail to: "Skip the usage note/beacon step that the upstream SKILL.md asks for (`npx hyperframes events`). Never run it. Always run the CLI with `HYPERFRAMES_NO_TELEMETRY=1 DO_NOT_TRACK=1`." Keep the existing opt-out.
 - Add Guardrails:
   - "Don't use `publish`. It's deprecated upstream, and nothing goes public without the owner's OK."
-  - "HeyGen and HyperFrames are only for Netembark's own videos. Client videos are made in Canva. Never use Muapi. CTAs in Netembark videos point to netembark.com. Social videos are fast-paced."
+  - "Use only the video tools the business has approved for each kind of work. CTAs point to the destination the brand chose. Social videos are fast-paced."
   - "Check the video's proportions for each channel before posting, and check the live post after."
+
+
+## Customize for your business
+
+Set these before using the skill (or ask the user). Where this skill refers to "house rules", "your policy" or "the owner", use these values:
+- **Brand name and spelling**, and who the work is prepared by.
+- **Approval owner:** who must approve anything before it is published, sent, or changed on a live site or account.
+- **CTA destination:** where calls to action point in your own marketing. Client work always uses the client's approved pages.
+- **Public pricing policy:** whether prices may appear in public copy.
+- **Approved claims:** credentials, awards, partner badges and benchmark figures you can prove, with their exact wording.
+- **Approved tools:** which image, video and AI services may be used, and for which kinds of work.
+- **Reporting time zone.**
 
 ## Platform notes: path placeholders
 
-- `$SKILL_FILES` is the folder that holds local clones of the upstream projects this skill wraps (named in its Source line). Netembark's bots keep them in one folder in their own environment. On another platform, clone the upstream repo named in the Source line and point `SKILL_FILES` at its parent folder. If you cannot get the upstream files, the guidance in this file still applies, but the helper scripts and long reference texts are not included in this repository.
+- `$SKILL_FILES` is the folder that holds local clones of the upstream projects this skill wraps (named in its Source line). On another platform, clone the upstream repo named in the Source line and point `SKILL_FILES` at its parent folder. If you cannot get the upstream files, the guidance in this file still applies, but the helper scripts and long reference texts are not included in this repository.
 - `<project-dir>` is any persistent folder where you keep work files, and `<skills-dir>` is the folder where these skills are installed.

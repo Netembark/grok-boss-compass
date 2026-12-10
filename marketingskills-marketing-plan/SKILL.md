@@ -2,7 +2,7 @@
 name: marketingskills-marketing-plan
 description: >-
   Use when building a full 12-month marketing or go-to-market plan for a client
-  or Netembark itself: channels, budget, team, goals and sequencing.
+  or your own business: channels, budget, team, goals and sequencing.
 metadata:
   version: 1.2.5
 ---
@@ -311,5 +311,5 @@ The exec summary should be short enough to read in 60 seconds. The rest should r
 
 ## Platform notes: path placeholders
 
-- `$SKILL_FILES` is the folder that holds local clones of the upstream projects this skill wraps (named in its Source line). Netembark's bots keep them in one folder in their own environment. On another platform, clone the upstream repo named in the Source line and point `SKILL_FILES` at its parent folder. If you cannot get the upstream files, the guidance in this file still applies, but the helper scripts and long reference texts are not included in this repository.
+- `$SKILL_FILES` is the folder that holds local clones of the upstream projects this skill wraps (named in its Source line). On another platform, clone the upstream repo named in the Source line and point `SKILL_FILES` at its parent folder. If you cannot get the upstream files, the guidance in this file still applies, but the helper scripts and long reference texts are not included in this repository.
 - `<project-dir>` is any persistent folder where you keep work files, and `<skills-dir>` is the folder where these skills are installed.

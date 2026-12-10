@@ -8,7 +8,7 @@ description: >-
 ---
 # Website change guard
 
-Purpose: never delete approved work, and never redo work that's already done. The owner's rule: never fix a site by restoring an older backup or revision.
+Purpose: never delete approved work, and never redo work that's already done. House rule: never fix a site by restoring an older backup or revision.
 
 ## Files (one set per site, in the site's work folder, e.g. <project-dir>/<site>/guard/)
 - `LEDGER.md` lists every approved change that is LIVE: the page id(s), what was added or changed, an exact text marker or CSS class to detect it, the approval date and words, and the date it went live. Newest first.
