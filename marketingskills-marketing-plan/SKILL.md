@@ -280,7 +280,7 @@ The full schema for `progress.md` and the resumption decision tree live in `refe
 - **`pricing`** — Deep work on Section 8 (Revenue).
 - **`seo-audit`** / **`ai-seo`** / **`programmatic-seo`** — Deep work on the SEO portion of Section 4 (Acquisition).
 - **`claude-ads`** / **`ad-creative`** — Deep work on the paid portion of Section 4 once budget unlocks.
-- **Launch moments** inside Section 4 / Section 9 are planned here (the separate launch skill was removed Dec 7, 2026); upstream reference: `/home/box/skill-files/marketingskills/skills/launch/SKILL.md`.
+- **Launch moments** inside Section 4 / Section 9 are planned here (the separate launch skill was removed Dec 7, 2026); upstream reference: `$SKILL_FILES/marketingskills/skills/launch/SKILL.md`.
 
 ## Task-specific questions (used during INIT)
 
@@ -308,3 +308,8 @@ That said: don't pad. Every section should be **dense, not bloated**. If a secti
 This plan is written for founders who are sharp, busy, and skeptical of marketing-speak. Write like a thoughtful colleague, not a deck-slide-writer. No jargon for jargon's sake. Direct claims, named tradeoffs, explicit assumptions. When unsure, name the open question rather than guessing.
 
 The exec summary should be short enough to read in 60 seconds. The rest should reward deep reading.
+
+## Platform notes: path placeholders
+
+- `$SKILL_FILES` is the folder that holds local clones of the upstream projects this skill wraps (named in its Source line). Netembark's bots keep them in one folder in their own environment. On another platform, clone the upstream repo named in the Source line and point `SKILL_FILES` at its parent folder. If you cannot get the upstream files, the guidance in this file still applies, but the helper scripts and long reference texts are not included in this repository.
+- `<project-dir>` is any persistent folder where you keep work files, and `<skills-dir>` is the folder where these skills are installed.

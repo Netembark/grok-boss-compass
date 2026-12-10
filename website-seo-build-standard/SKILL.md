@@ -64,7 +64,7 @@ Every new site, redesign and landing page follows all of these steps. Add each p
 
 ## Phase 8: Mobile, accessibility, consent and tracking
 38. Check every template on mobile: tap targets, font sizes, no horizontal scrolling.
-39. ADA compliance (required on every new site and landing page, Gary 2026-11-18): meet WCAG 2.2 AA before launch.
+39. ADA compliance (required on every new site and landing page, the owner 2026-11-18): meet WCAG 2.2 AA before launch.
     - Text contrast at least 4.5:1 (3:1 for large text and UI controls); never rely on color alone.
     - Every form field has a visible label, errors are announced in text, and required fields are marked.
     - Full keyboard navigation with a visible focus ring, a "Skip to content" link, logical tab order, no keyboard traps; menus, tabs, sliders, galleries and pop-ups work by keyboard and close with Esc.
@@ -84,7 +84,7 @@ Every new site, redesign and landing page follows all of these steps. Add each p
     - Status is never shown by color alone: errors pair a red border with an icon and text, and the current menu item is marked by weight or underline as well as color.
     - Test: Lighthouse Accessibility 100 plus an axe scan with zero serious/critical issues, a keyboard-only pass, and a quick screen-reader pass (VoiceOver or NVDA). Note any items needing the client (video captions, PDF documents) in the launch report.
     - Don't install accessibility "overlay" widgets as a substitute; fix the code.
-39b. No cookie pop-up (Gary, Dec 2026, replaces the Nov 18 pop-up rule): Netembark-built sites and landing pages show NO cookie consent banner or pop-up. Instead, the Privacy Policy gets a plain "Cookies and tracking" section that names the tools used (for example Google Tag Manager, Google Analytics 4, Google Ads), what they collect, and how visitors can opt out through browser settings or Google's ad settings. Don't set a Consent Mode "denied" default that would block tracking without a banner. Confirm the conversion tags fire on the live site.
+39b. No cookie pop-up (the owner, Dec 2026, replaces the Nov 18 pop-up rule): Netembark-built sites and landing pages show NO cookie consent banner or pop-up. Instead, the Privacy Policy gets a plain "Cookies and tracking" section that names the tools used (for example Google Tag Manager, Google Analytics 4, Google Ads), what they collect, and how visitors can opt out through browser settings or Google's ad settings. Don't set a Consent Mode "denied" default that would block tracking without a banner. Confirm the conversion tags fire on the live site.
 40. Confirm GA4, Google Tag Manager, Search Console and conversion tracking (calls, forms, purchases) all fire correctly after the changes.
 
 ## Phase 9: Validate and submit

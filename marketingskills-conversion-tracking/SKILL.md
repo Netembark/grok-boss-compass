@@ -94,7 +94,7 @@ That produces one file bundling the detection listener, the custom event trigger
 
 ## Audit flow
 
-Route on the symptom, in the user's own words, using the table below. Then gather evidence in this order. Static recon of the page and the published container first, then classify how the conversion moment fires, then walk the click ID chain, then guided account checks. The full evidence procedure, the scoring, and the report template are in `references/audit-playbook.md`, which uses the same scoring rules as the audit guardrails in claude-ads' practitioner playbook (`/home/box/skill-files/marketingskills/skills/ads/references/audit-guardrails.md`). The short version of those rules is that every check resolves to pass, fail, unknown, or not applicable, and an unknown reduces your evidence coverage but never counts against the account's health, because "I couldn't check your pixel" and "your pixel is broken" are different findings.
+Route on the symptom, in the user's own words, using the table below. Then gather evidence in this order. Static recon of the page and the published container first, then classify how the conversion moment fires, then walk the click ID chain, then guided account checks. The full evidence procedure, the scoring, and the report template are in `references/audit-playbook.md`, which uses the same scoring rules as the audit guardrails in claude-ads' practitioner playbook (`$SKILL_FILES/marketingskills/skills/ads/references/audit-guardrails.md`). The short version of those rules is that every check resolves to pass, fail, unknown, or not applicable, and an unknown reduces your evidence coverage but never counts against the account's health, because "I couldn't check your pixel" and "your pixel is broken" are different findings.
 
 | Symptom | Suspect first |
 |---|---|
@@ -171,4 +171,9 @@ Assets: [`assets/snippets/`](assets/snippets/README.md) holds paste-in success d
 
 
 ## Add-on reference (adapted from agency-agents, MIT)
-See `/home/box/skill-files/agency-agents-borrowed/tracking-targets-consent-impact.md` for success targets (70%+ enhanced-conversion match rate, zero Pixel/CAPI double counts, 100% of tags honoring consent) and a simple model for estimating conversions lost to cookie rejection.
+See `$SKILL_FILES/agency-agents-borrowed/tracking-targets-consent-impact.md` for success targets (70%+ enhanced-conversion match rate, zero Pixel/CAPI double counts, 100% of tags honoring consent) and a simple model for estimating conversions lost to cookie rejection.
+
+## Platform notes: path placeholders
+
+- `$SKILL_FILES` is the folder that holds local clones of the upstream projects this skill wraps (named in its Source line). Netembark's bots keep them in one folder in their own environment. On another platform, clone the upstream repo named in the Source line and point `SKILL_FILES` at its parent folder. If you cannot get the upstream files, the guidance in this file still applies, but the helper scripts and long reference texts are not included in this repository.
+- `<project-dir>` is any persistent folder where you keep work files, and `<skills-dir>` is the folder where these skills are installed.

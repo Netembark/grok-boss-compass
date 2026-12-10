@@ -7,11 +7,11 @@ description: >-
 ---
 # Banner design (nextlevelbuilder)
 
-The full original skill is saved on the box. Before designing, Read and follow it completely:
+The full original skill is bundled in this folder. Before designing, read and follow it completely:
 
-- `/home/box/agent-data/workflows/banner-design/source/ORIGINAL-SKILL.md` (the workflow)
-- `/home/box/agent-data/workflows/banner-design/source/references/banner-sizes-and-styles.md` (sizes, safe zones, 22 art styles)
+- `source/ORIGINAL-SKILL.md` (the workflow)
+- `source/references/banner-sizes-and-styles.md` (sizes, safe zones, 22 art styles)
 
-Wherever the original says `references/...`, use the `source/references/` path above.
+Wherever the original says `references/...`, use the `source/references/` path above (relative to this skill folder).
 
 House rules: show drafts for approval before anything is published or uploaded to an ad account. Never use Muapi. Keep the client's brand colors, logo and website on the design.

@@ -2,13 +2,13 @@
 name: teach
 description: Use when the owner (or a client/team member) wants to learn a skill or topic over several sessions - e.g. Google Ads, AEO, a tool - building a mission, trusted resources, short interactive lessons, reference sheets and learning records.
 ---
-<!-- Adapted from mattpocock/skills skills/productivity/teach (MIT License, Copyright (c) 2026 Matt Pocock), https://github.com/mattpocock/skills, commit 5863806 (2026-11-12). Original + LICENSE in ./original/. Changes: workspace fixed to /workspace/teach/<topic>/ instead of the cwd; lesson delivery via Page or chat attachment instead of opening a local file; dropped disable-model-invocation and Codex metadata. FORMAT files unchanged. -->
+<!-- Adapted from mattpocock/skills skills/productivity/teach (MIT License, Copyright (c) 2026 Matt Pocock), https://github.com/mattpocock/skills, commit 5863806 (2026-11-12). Original + LICENSE in ./original/. Changes: workspace fixed to <project-dir>/teach/<topic>/ instead of the cwd; lesson delivery via Page or chat attachment instead of opening a local file; dropped disable-model-invocation and Codex metadata. FORMAT files unchanged. -->
 
 The user has asked you to teach them something. This is a stateful request - they intend to learn the topic over multiple sessions.
 
 ## Teaching Workspace
 
-Use `/workspace/teach/<topic-slug>/` on the box as the teaching workspace (create it on first use; it persists across sessions). Workspace paths (`./lessons/` and the rest) resolve from that folder; only the `*-FORMAT.md` links resolve from this skill's folder. The state of their learning is captured in this directory in several files:
+Use `<project-dir>/teach/<topic-slug>/` as the teaching workspace (create it on first use; it persists across sessions). Workspace paths (`./lessons/` and the rest) resolve from that folder; only the `*-FORMAT.md` links resolve from this skill's folder. The state of their learning is captured in this directory in several files:
 
 - `MISSION.md`: A document capturing the _reason_ the user is interested in the topic. This should be used to ground all teaching. Use the format in [MISSION-FORMAT.md](./MISSION-FORMAT.md).
 - `./reference/*.html`: A directory of reference materials. These are the compressed learnings from the lessons - cheat sheets, reference algorithms, syntax, yoga poses, glossaries. They are the raw units of learning. They should be beautiful documents which print out well, and are designed for quick reference.
@@ -51,7 +51,7 @@ A lesson should be **beautiful**, with clean, readable typography and layout, si
 
 The lesson should be short, and completable very quickly. Learners' working memory is very small, and we need to stay within it. But each lesson should give the user a single tangible win that they can build on. It should be directly tied to the mission, and should be in the user's zone of proximal development.
 
-Deliver the lesson where the user can open it: publish it as a Page (follow the canvas skill) or attach the HTML/PDF file in chat. The box's local files are not visible to the user on their own computer.
+Deliver the lesson where the user can open it: publish it as a Page (follow the canvas skill) or attach the HTML/PDF file in chat. Files in a remote sandbox are not visible to the user on their own computer.
 
 Each lesson should link via HTML anchors to other lessons and reference documents.
 
@@ -137,3 +137,7 @@ Glossaries, in particular, are an essential reference. Once one is created, it s
 ## `NOTES.md`
 
 The user will sometimes express preferences of how they want to be taught, or things you should keep in mind. This is the place to record those preferences, so you can refer back to them when designing lessons or working with the user.
+
+## Platform notes: path placeholders
+
+- `<project-dir>` is any persistent folder where you keep work files (replace it with a real path in your environment). `<skills-dir>` is the folder where these skills are installed.

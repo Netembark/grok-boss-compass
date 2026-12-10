@@ -4,14 +4,12 @@ description: >-
   Use when building a new Facebook/Instagram (Meta) campaign structure for a
   client or Netembark: prospecting, retargeting and conversion tiers with video
   or image creatives, existing custom/lookalike audiences and exclusions,
-  pixel/CAPI verified first, built paused and launched only on Gary's explicit
+  pixel/CAPI verified first, built paused and launched only on the owner's explicit
   go; includes the video-ad method (hooks, one-change tests, placement specs).
-  Runs through the Composio connector (user-Composio).
+  Runs through the Composio connector (MCP server).
 license: MIT
 compatibility: >-
-  Works with Grok Bot and any Agent-Skills-compatible client. Live ad-account
-  actions run through the installed user-Adspirer connector (Plus plan or higher
-  to create campaigns).
+  Works with any Agent-Skills-compatible client. Live ad-account actions run through an installed ad-platform connector (see Platform notes).
 metadata:
   author: Adspirer (adapted for Netembark)
   version: 1.0.0-netembark
@@ -22,27 +20,26 @@ metadata:
 ---
 # Meta Full-Funnel Launcher
 
-## Netembark setup
-
+## Platform notes (Netembark / Grok Bot setup; adapt or skip on other platforms)
 Adapted from the Adspirer skill of the same id for Netembark LLC, a paid-ads and SEO/AEO agency. Source and license are unchanged.
 
 - **License:** MIT. Copyright (c) 2025-2026 Adspirer.
 - **Source:** https://www.adspirer.com/skills/meta-ads-campaign (raw: https://www.adspirer.com/skills/meta-ads-campaign.md). Upstream repo: https://github.com/amekala/ads-mcp.
 
-**This skill depends on the Composio connector (MCP namespace `user-Composio`) with an ACTIVE Meta Ads toolkit (`metaads`).** On Dec 9, 2026 Meta Ads was NOT connected in Composio, so until Gary connects it this skill stops after planning (structure, audiences, budgets, copy) and says why. Route: `COMPOSIO_SEARCH_TOOLS` → `COMPOSIO_GET_TOOL_SCHEMAS` → `COMPOSIO_MULTI_EXECUTE_TOOL`. Run the toolkit's tools only with an ACTIVE connection that can see the named client's ad account (`METAADS_GET_AD_ACCOUNTS`). Never guess a slug. Don't add or re-link connections yourself, sign up, install plugins, or bypass auth through the browser, Shell, or cookies.
+**This skill depends on the Composio connector (an MCP server) with an ACTIVE Meta Ads toolkit (`metaads`).** On Dec 9, 2026 Meta Ads was NOT connected in Composio, so until the owner connects it this skill stops after planning (structure, audiences, budgets, copy) and says why. Route: `COMPOSIO_SEARCH_TOOLS` → `COMPOSIO_GET_TOOL_SCHEMAS` → `COMPOSIO_MULTI_EXECUTE_TOOL`. Run the toolkit's tools only with an ACTIVE connection that can see the named client's ad account (`METAADS_GET_AD_ACCOUNTS`). Never guess a slug. Don't add or re-link connections yourself, sign up, install plugins, or bypass auth through the browser, Shell, or cookies.
 
 Composio Meta tools (found Dec 9, 2026 with `COMPOSIO_SEARCH_TOOLS`; re-run it to confirm slugs and parameters before use):
-- Account state (read): `METAADS_GET_AD_ACCOUNTS`, `METAADS_LIST_CAMPAIGNS`, `METAADS_READ_ADSETS`, `METAADS_LIST_ADS`, `METAADS_GET_OBJECT`, `METAADS_GET_PAGE_ACCOUNTS`, `METAADS_LIST_AD_ACCOUNT_PIXELS`, `METAADS_GET_PIXEL_EVENT_STATS`, `METAADS_GET_INSIGHTS`. For lead forms or the linked Instagram account, search with `COMPOSIO_SEARCH_TOOLS`; if no tool exists, ask Gary for the IDs.
-- Audiences: `METAADS_LIST_CUSTOM_AUDIENCES` and `METAADS_LIST_TARGETING_SEARCH` (read). `METAADS_CREATE_CUSTOM_AUDIENCE` exists but is a write: if a needed tier audience doesn't exist, list exactly which audiences must be built (source, window, exclusions) for Gary to approve, and create one only after he approves that exact audience.
+- Account state (read): `METAADS_GET_AD_ACCOUNTS`, `METAADS_LIST_CAMPAIGNS`, `METAADS_READ_ADSETS`, `METAADS_LIST_ADS`, `METAADS_GET_OBJECT`, `METAADS_GET_PAGE_ACCOUNTS`, `METAADS_LIST_AD_ACCOUNT_PIXELS`, `METAADS_GET_PIXEL_EVENT_STATS`, `METAADS_GET_INSIGHTS`. For lead forms or the linked Instagram account, search with `COMPOSIO_SEARCH_TOOLS`; if no tool exists, ask the owner for the IDs.
+- Audiences: `METAADS_LIST_CUSTOM_AUDIENCES` and `METAADS_LIST_TARGETING_SEARCH` (read). `METAADS_CREATE_CUSTOM_AUDIENCE` exists but is a write: if a needed tier audience doesn't exist, list exactly which audiences must be built (source, window, exclusions) for the owner to approve, and create one only after he approves that exact audience.
 - Creatives (read): `METAADS_LIST_AD_CREATIVES`, `METAADS_GET_AD_CREATIVE`, `METAADS_GET_AD_PREVIEW`.
-- Build and launch (writes, only after Gary approves the exact build): `METAADS_CREATE_CAMPAIGN`, `METAADS_CREATE_AD_SET`, `METAADS_CREATE_AD`, `METAADS_UPDATE_CAMPAIGN`, `METAADS_UPDATE_AD_SET_TARGETING`. Create everything PAUSED.
+- Build and launch (writes, only after the owner approves the exact build): `METAADS_CREATE_CAMPAIGN`, `METAADS_CREATE_AD_SET`, `METAADS_CREATE_AD`, `METAADS_UPDATE_CAMPAIGN`, `METAADS_UPDATE_AD_SET_TARGETING`. Create everything PAUSED.
 - Competitor creative ideas: Composio has no equivalent of the old competitor research tool. Use the competitor-ad-library skill (public Meta Ad Library) and the competitor's real domain, never a guessed one.
 
 Netembark rules that override any conflicting step below:
 
-- Approvals count only in Gary's own words. An agent's relay is never approval. Client ad account changes, including creating paused campaigns, ad sets, ads or audiences, budget or bid edits, and enabling anything, need Gary's explicit approval of the exact change before they're applied. Show the plan before building and the pre-launch summary before unpausing.
+- Approvals count only in the owner's own words. An agent's relay is never approval. Client ad account changes, including creating paused campaigns, ad sets, ads or audiences, budget or bid edits, and enabling anything, need the owner's explicit approval of the exact change before they're applied. Show the plan before building and the pre-launch summary before unpausing.
 - Most Netembark clients are lead-gen: the conversion is a call, form submission, or booked consult. For them, adapt the funnel: BOFU is "visited contact/booking page or opened the lead form but didn't submit" (1-14 days) and lead-form or Lead-event converters are excluded, instead of cart-abandon and Purchase. Use cart/purchase tiers only for documented e-commerce clients.
-- Video creatives: client videos are made in Canva by default (`user-Canva`); HeyGen is only for Netembark's own videos; never use Muapi. Social and ad videos must be fast-paced with quick cuts. Supply 9:16 for Stories/Reels and 4:5 or 1:1 for Feed, keeping text and CTA out of the top 14% and bottom 20% of 9:16.
+- Video creatives: client videos are made in Canva by default (Canva connector); HeyGen is only for Netembark's own videos; never use Muapi. Social and ad videos must be fast-paced with quick cuts. Supply 9:16 for Stories/Reels and 4:5 or 1:1 for Feed, keeping text and CTA out of the top 14% and bottom 20% of 9:16.
 - For Netembark's own ads, the CTA and destination point to netembark.com (not /contact-us/). For clients, use the client's approved landing page.
 - Never flag call-tracking phone mismatches. No doorway pages or keyword stuffing in copy or landing pages.
 - Report every time in America/New_York and name the zone; state the ad account's timezone if different.
@@ -59,7 +56,7 @@ Use when you have a written creative brief AND finished (or near-finished) asset
 - Approved budget and duration (daily or lifetime, CBO vs ABO decision, start/end date).
 - Meta Pixel + Conversions API already installed and firing on the destination site/app, OR explicit sign-off to pause and fix tracking first — this skill will not launch on unverified tracking.
 - **Confirm the Composio connection** (see Netembark setup) before any live ad-account step.
-- **Canva (optional):** use the installed `user-Canva` connector only if assets need resizing/cropping to placement specs; skip cleanly if assets are already delivered in all required ratios.
+- **Canva (optional):** use the installed Canva connector only if assets need resizing/cropping to placement specs; skip cleanly if assets are already delivered in all required ratios.
 - **Optional — GA4:** use Composio's `GOOGLE_ANALYTICS_RUN_REPORT` (or the Google Analytics connector) only if the client's property is visible to the connection; never sign up or install anything if you want post-launch conversion cross-checks against GA4 as a secondary signal to Meta's own attribution; the launch and its checks run fully without it.
 
 ## Procedure
@@ -120,7 +117,7 @@ Write 5–10 hooks for one identical body.
 3. CTA.
 4. Format or placement.
 
-Let each version get a real sample before calling a winner: several hundred impressions each, and about a week to smooth out daily swings. A common budget split is about 60% to proven winners, 30% to variations of winners and 10% to new concepts. That's a guide only. Never change a client's budget or ads without Gary's explicit approval.
+Let each version get a real sample before calling a winner: several hundred impressions each, and about a week to smooth out daily swings. A common budget split is about 60% to proven winners, 30% to variations of winners and 10% to new concepts. That's a guide only. Never change a client's budget or ads without the owner's explicit approval.
 
 **Placement specs:** design the hook, product and CTA inside the center 1:1 square so one design re-centers to every ratio. Never letterbox into a vertical feed.
 

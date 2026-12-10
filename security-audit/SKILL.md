@@ -12,7 +12,7 @@ Adapted from Cloudflare's security-audit skill (https://github.com/cloudflare/se
 
 ## Two modes
 - **Guidance mode (default):** answer a security question or review specific code using only the relevant parts. Don't create audit folders or run the whole workflow.
-- **Full audit mode:** only when the user explicitly asks for a full, comprehensive or end-to-end audit, a pen test of a codebase, or report files. Run all six phases: reconnaissance, coverage-led hunting waves, candidate validation, structured output (findings.json validated against the schema), independent record verification, and the report (REPORT.md, FINDINGS-DETAIL.md, NEEDS-VALIDATION.md). Pick a profile (quick, standard or deep) and say which. Output goes outside the target, for example `/workspace/security-audits/<repo>/run-<N>/`.
+- **Full audit mode:** only when the user explicitly asks for a full, comprehensive or end-to-end audit, a pen test of a codebase, or report files. Run all six phases: reconnaissance, coverage-led hunting waves, candidate validation, structured output (findings.json validated against the schema), independent record verification, and the report (REPORT.md, FINDINGS-DETAIL.md, NEEDS-VALIDATION.md). Pick a profile (quick, standard or deep) and say which. Output goes outside the target, for example `<project-dir>/security-audits/<repo>/run-<N>/`.
 - If it's unclear which mode is meant, ask one question first.
 
 ## Hard safety rules
@@ -30,3 +30,7 @@ Adapted from Cloudflare's security-audit skill (https://github.com/cloudflare/se
 
 ## Report to the user
 In plain words: what was reviewed, the confirmed issues by severity with the fix for each, what needs validation and why, and what was out of scope. Changes to any site still need the owner's OK before they're made.
+
+## Platform notes: path placeholders
+
+- `<project-dir>` is any persistent folder where you keep work files (replace it with a real path in your environment). `<skills-dir>` is the folder where these skills are installed.

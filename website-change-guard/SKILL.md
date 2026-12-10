@@ -10,7 +10,7 @@ description: >-
 
 Purpose: never delete approved work, and never redo work that's already done. The owner's rule: never fix a site by restoring an older backup or revision.
 
-## Files (one set per site, in the site's work folder, e.g. /workspace/<site>/guard/)
+## Files (one set per site, in the site's work folder, e.g. <project-dir>/<site>/guard/)
 - `LEDGER.md` lists every approved change that is LIVE: the page id(s), what was added or changed, an exact text marker or CSS class to detect it, the approval date and words, and the date it went live. Newest first.
 - `DONE.tsv` is the task log: task_id, page_id, step, status (done/verified), and timestamp. Every batch run appends here.
 - `protect.json` is the machine-readable list of markers per page id (strings, classes or widget ids that must still exist after any edit), plus the global markers that every page in a group must keep.
@@ -35,3 +35,7 @@ Purpose: never delete approved work, and never redo work that's already done. Th
 
 ## Rollback
 - Roll back only the single page that failed its own verification, to the backup taken at step 4 of THIS edit, then re-check that all protected markers are present. Never roll back to an older backup.
+
+## Platform notes: path placeholders
+
+- `<project-dir>` is any persistent folder where you keep work files (replace it with a real path in your environment). `<skills-dir>` is the folder where these skills are installed.

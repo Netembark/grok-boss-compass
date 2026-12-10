@@ -313,6 +313,6 @@ Don't ask all five at once, lead with #1 and #2, then follow up as needed.
 
 ## Netembark rules for this skill
 - Use public sources and material the client supplies (their own reviews, ad comments, messages, call and form notes). Record every quote verbatim with its source and date. Mark counts, so it is clear what is evidence and what is a guess.
-- Never contact, message or survey anyone, and never post anything, without Gary's explicit OK. Draft questions and surveys for him to approve.
+- Never contact, message or survey anyone, and never post anything, without the owner's explicit OK. Draft questions and surveys for him to approve.
 - Treat call recordings, patient, client or case details as private. Don't copy personal details into notes beyond what the task needs, and never quote identifiable health or legal information.
 - Findings feed copy, offers and ad angles only. Don't invent testimonials or statistics from them.

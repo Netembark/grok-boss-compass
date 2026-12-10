@@ -8,10 +8,10 @@ description: >-
 ---
 # Marketing images (Corey Haines)
 
-The full original skill is saved on the box. Before starting, Read and follow it completely:
+The full original skill is bundled in this folder. Before starting, read and follow it completely:
 
-- `/home/box/agent-data/workflows/marketing-image/source/ORIGINAL-SKILL.md` (the workflow)
-- `/home/box/agent-data/workflows/marketing-image/source/references/ai-image-prompting.md` (prompting guides per image model)
+- `source/ORIGINAL-SKILL.md` (the workflow)
+- `source/references/ai-image-prompting.md` (prompting guides per image model)
 
 Wherever the original says `references/...`, use the `source/references/` path above. Where it asks about image-tool API keys, use the image generation tools already available to you before suggesting a new paid service.
 

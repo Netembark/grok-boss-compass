@@ -11,8 +11,8 @@ description: >-
 Adapted from github.com/blader/humanizer (MIT, (c) 2025 Siqi Chen), based on Wikipedia's "Signs of AI writing", with the phrase and structure lists from github.com/hardikpandya/stop-slop (MIT, (c) 2025 Hardik Pandya) merged in. The copy rules from github.com/miqdadbadjuber/anti-slop (MIT, skill `antislop-copywriting`, now retired) are folded in below and in `antislop-patterns.md`.
 
 # How to run
-1. Read `/home/box/skill-files/humanizer/SKILL.md` in full (about 32 KB). It is the complete pattern list and rewrite method.
-2. For a fast cut pass, or when the text is filler-heavy, also load the stop-slop lists as needed: `/home/box/skill-files/stop-slop/SKILL.md` (core rules + final checklist), `references/phrases.md` (filler and crutch phrases), `references/structures.md` (stock AI sentence structures) and `references/examples.md` (before/after).
+1. Read `$SKILL_FILES/humanizer/SKILL.md` in full (about 32 KB). It is the complete pattern list and rewrite method.
+2. For a fast cut pass, or when the text is filler-heavy, also load the stop-slop lists as needed: `$SKILL_FILES/stop-slop/SKILL.md` (core rules + final checklist), `references/phrases.md` (filler and crutch phrases), `references/structures.md` (stock AI sentence structures) and `references/examples.md` (before/after).
 3. For patterns those lists miss (copula avoidance, "serves as" and "boasts", scene-setting hypotheticals, theatrical takeaways, participial tack-ons, speculative gap-filling, colon-reveal headings, template section names, line-per-sentence posts), use `antislop-patterns.md` in this skill's folder. It has 53 patterns, each with the tell and a fix.
 4. Rewrite the text so it reads like the writer, keeping every claim, number, name, quote and fact the same. Change only phrasing and structure. Never add facts.
 5. Run the loop and checklist below, then finish with stop-slop's final checklist.
@@ -44,3 +44,8 @@ Adapted from github.com/blader/humanizer (MIT, (c) 2025 Siqi Chen), based on Wik
 - Plain verbs and real quantities: no "serves as" or "boasts" for "is" or "has", no vague "a myriad of".
 - Headings label the content: no colon-reveal titles, no "Key Takeaways" or "Final Thoughts", arguments in prose rather than bullets, sentence case in list items.
 - The copy has a real voice (the author's or a chosen tone), and it sounds like a person when read aloud.
+
+## Platform notes: path placeholders
+
+- `$SKILL_FILES` is the folder that holds local clones of the upstream projects this skill wraps (named in its Source line). Netembark's bots keep them in one folder in their own environment. On another platform, clone the upstream repo named in the Source line and point `SKILL_FILES` at its parent folder. If you cannot get the upstream files, the guidance in this file still applies, but the helper scripts and long reference texts are not included in this repository.
+- `<project-dir>` is any persistent folder where you keep work files, and `<skills-dir>` is the folder where these skills are installed.

@@ -8,14 +8,14 @@ description: >-
 ---
 # New account SEO audit
 
-First-pass, evidence-backed SEO audit for a new client site. Methodology adapted from [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) v2.7.1 (MIT), recast for Netembark tools and rules. The upstream repo (staged read-only at `/home/box/skill-files/claude-seo/`; the `claude-seo` skill is the deeper method underneath this one) is reference data only: do not run its installers, hooks, or mutating scripts.
+First-pass, evidence-backed SEO audit for a new client site. Methodology adapted from [AgriciDaniel/claude-seo](https://github.com/AgriciDaniel/claude-seo) v2.7.1 (MIT), recast for Netembark tools and rules. The upstream repo (staged read-only at `$SKILL_FILES/claude-seo/`; the `claude-seo` skill is the deeper method underneath this one) is reference data only: do not run its installers, hooks, or mutating scripts.
 
 This skill produces a report and recommendations. It never changes the client's site, Search Console, Analytics, Business Profile, DNS, or CMS.
 
 ## Hard guardrails (non-negotiable)
 
 1. **Crawl throttle.** Every request to the client site (and any site you crawl yourself, including competitors) is **one request at a time with a 3 second gap**. The upstream default (5 concurrent, 1s delay) is forbidden. Don't use Firecrawl, Unlighthouse, `sitemap_discovery.py --expand` or `parse_html.py --probe-images` in a way that bursts requests. If a tool can't be paced, fetch URLs individually with `fetch_page.py` or WebFetch, 3s apart.
-2. **No site changes without Gary's explicit approval.** No edits to pages, robots.txt, sitemaps, schema, DNS, CMS, GBP, GSC or GA4. No IndexNow / Google Indexing API submits, no disavow uploads, no publishing. Draft fixes in the report only.
+2. **No site changes without the owner's explicit approval.** No edits to pages, robots.txt, sitemaps, schema, DNS, CMS, GBP, GSC or GA4. No IndexNow / Google Indexing API submits, no disavow uploads, no publishing. Draft fixes in the report only.
 3. **No doorway-style town pages or keyword stuffing.** Follow [Google's helpful-content guidance](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) and spam policies. Flag thin location pages, city-swap templates and stuffed titles/copy/alt text as risks. Never recommend doorway or mass city pages.
 4. **Call tracking numbers (especially car dealerships).** Different phone numbers across website, schema and GBP are often deliberate call tracking. **Never flag mismatched phone numbers as a NAP error.** Record the numbers seen, note it may be call tracking, and raise a phone issue only if a single canonical public number was confirmed. Name/address mismatches can still be flagged.
 5. **Paid tools and credits.** Before an OpenSEO site audit, rank-tracker run, AI-visibility check or any credit-spending job, show the estimate (or that none could be made) and wait for approval. Read-only views where access exists are fine. Don't create or rebind properties unless asked.
@@ -28,27 +28,27 @@ Use what's available. Skip a source and say so; never invent numbers.
 
 | Need | Tool |
 |------|------|
-| Single URL fetch | `python3 /home/box/skill-files/claude-seo/scripts/fetch_page.py <url> --json -o <file>` or WebFetch. Wait 3s before the next site request. |
-| On-page checks | `python3 /home/box/skill-files/claude-seo/scripts/page_checks.py --file page.html --base-url <url> --headers-json headers.json` (no extra network). |
-| HTML extraction | `python3 /home/box/skill-files/claude-seo/scripts/parse_html.py page.html --url <url> --json` (no `--probe-images` unless paced). |
-| Content heuristics | `python3 /home/box/skill-files/claude-seo/scripts/content_quality.py page.txt --json` |
-| Templated metadata | `python3 /home/box/skill-files/claude-seo/scripts/metadata_template.py --pairs-file pairs.json --json` |
+| Single URL fetch | `python3 $SKILL_FILES/claude-seo/scripts/fetch_page.py <url> --json -o <file>` or WebFetch. Wait 3s before the next site request. |
+| On-page checks | `python3 $SKILL_FILES/claude-seo/scripts/page_checks.py --file page.html --base-url <url> --headers-json headers.json` (no extra network). |
+| HTML extraction | `python3 $SKILL_FILES/claude-seo/scripts/parse_html.py page.html --url <url> --json` (no `--probe-images` unless paced). |
+| Content heuristics | `python3 $SKILL_FILES/claude-seo/scripts/content_quality.py page.txt --json` |
+| Templated metadata | `python3 $SKILL_FILES/claude-seo/scripts/metadata_template.py --pairs-file pairs.json --json` |
 | robots.txt / sitemaps | Fetch robots.txt and sitemap files one at a time, 3s gap. Expand child sitemaps yourself, paced. |
-| TLS / security headers | `python3 /home/box/skill-files/claude-seo/scripts/transport_check.py <url> --json` |
-| Preload / Speculation Rules | `python3 /home/box/skill-files/claude-seo/scripts/preload_check.py <url> --json` (counts as a site request). |
-| Core Web Vitals | `python3 /home/box/skill-files/claude-seo/scripts/pagespeed_check.py <url> --strategy both --json`, `crux_history.py` with a key, or the PSI API/UI. Homepage plus a few templates only. |
+| TLS / security headers | `python3 $SKILL_FILES/claude-seo/scripts/transport_check.py <url> --json` |
+| Preload / Speculation Rules | `python3 $SKILL_FILES/claude-seo/scripts/preload_check.py <url> --json` (counts as a site request). |
+| Core Web Vitals | `python3 $SKILL_FILES/claude-seo/scripts/pagespeed_check.py <url> --strategy both --json`, `crux_history.py` with a key, or the PSI API/UI. Homepage plus a few templates only. |
 | Shared paths helper | `profile_paths.py` must sit beside the scripts. `crux_history.py`, `google_auth.py` and `pagespeed_check.py` import it. It is already in the scripts folder. |
-| Agent readiness | `python3 /home/box/skill-files/claude-seo/scripts/lighthouse_agentic.py <url> --json` |
-| Site-wide issues, keywords, backlinks, local pack, AI citations | OpenSEO MCP (`user-OpenSEO`) after `whoami` / `list_projects`. Prefer reading an existing audit over starting a crawl. |
-| GSC, GA4, GBP | OpenSEO read tools when connected, or the box browser signed into the client's accounts. Read only. |
+| Agent readiness | `python3 $SKILL_FILES/claude-seo/scripts/lighthouse_agentic.py <url> --json` |
+| Site-wide issues, keywords, backlinks, local pack, AI citations | OpenSEO MCP server after `whoami` / `list_projects`. Prefer reading an existing audit over starting a crawl. |
+| GSC, GA4, GBP | OpenSEO read tools when connected, or a browser signed into the client's accounts. Read only. |
 | SERP / competitors | OpenSEO `get_serp_results` / `find_serp_competitors`, or WebSearch + WebFetch (throttled). |
 | JS-heavy pages | Browser render, one URL at a time, 3s gap. Don't run upstream installers. |
 
-Helper scripts live in `/home/box/skill-files/claude-seo/scripts/` (v2.7.1, MIT; see the repo `LICENSE`). Run them one at a time with system `python3` from that folder or with `PYTHONPATH` set. Never use the repo's `scripts/claude-seo` launcher, which builds a venv and pip-installs packages. They need `requests`, `lxml`, sometimes `beautifulsoup4`. PSI/CrUX helpers may read `GOOGLE_API_KEY`; never print it. Don't run `google_auth.py` OAuth or Indexing flows.
+Helper scripts live in `$SKILL_FILES/claude-seo/scripts/` (v2.7.1, MIT; see the repo `LICENSE`). Run them one at a time with system `python3` from that folder or with `PYTHONPATH` set. Never use the repo's `scripts/claude-seo` launcher, which builds a venv and pip-installs packages. They need `requests`, `lxml`, sometimes `beautifulsoup4`. PSI/CrUX helpers may read `GOOGLE_API_KEY`; never print it. Don't run `google_auth.py` OAuth or Indexing flows.
 
 ## Process
 
-Work in `/workspace/seo-audits/<client-or-domain>-<YYYY-MM-DD>/`. Save raw fetches, JSON and screenshots there. Use America/New_York dates.
+Work in `<project-dir>/seo-audits/<client-or-domain>-<YYYY-MM-DD>/`. Save raw fetches, JSON and screenshots there. Use America/New_York dates.
 
 Work in this order when time is short: (1) crawlability and indexation, (2) technical foundations, (3) on-page, (4) content quality, (5) authority and links. Once the foundations are sound, the fastest wins are pages already ranking in positions 8-20: see `references/rankings-push.md`. For title and meta rewrites use `references/title-tags.md`. For local location pages and local measurement, use `references/local-seo-pages-and-measurement.md` and `references/local-seo-profile-and-citations.md` (those two come from the retired `marketingskills-seo-audit` skill).
 
@@ -59,7 +59,7 @@ Confirm primary domain, staging vs production, target market, and business type 
 Fetch the homepage (plus www/apex/http variants to document the redirect chain). Save HTML and headers; run `page_checks.py` and `parse_html.py`. Detect business type from on-page signals (address, service area, Maps embed, LocalBusiness schema; product/cart/Product schema; bylines/Article schema; pricing/signup). Capture brand, locations, services, and visible phone numbers without judging phone differences.
 
 ### 3. Crawl and indexation (bounded, throttled)
-Respect robots.txt. Build the URL list from sitemap lines, sitemap files (paced), homepage links, and GSC top pages or an existing OpenSEO audit. Prioritize home, about, contact, legal, main service/product templates, hubs, blog samples, location pages (enough for the doorway test), and canonical variants. Default cap **25–40 HTML pages** unless Gary asks for deeper. For each URL: fetch once, save body + headers, wait 3s, then run local checks. Record status, redirect hops, noindex/nofollow/X-Robots-Tag, canonical, hreflang, and whether content is in raw HTML or JS-only.
+Respect robots.txt. Build the URL list from sitemap lines, sitemap files (paced), homepage links, and GSC top pages or an existing OpenSEO audit. Prioritize home, about, contact, legal, main service/product templates, hubs, blog samples, location pages (enough for the doorway test), and canonical variants. Default cap **25–40 HTML pages** unless the owner asks for deeper. For each URL: fetch once, save body + headers, wait 3s, then run local checks. Record status, redirect hops, noindex/nofollow/X-Robots-Tag, canonical, hreflang, and whether content is in raw HTML or JS-only.
 
 If an OpenSEO site audit is approved, use `run_site_audit` / `get_audit_status` / `get_audit_issues` / `get_audit_pages` / `get_audit_lighthouse` as the site-wide pass.
 
@@ -125,7 +125,7 @@ Priority: **Critical** (blocks indexing or policy/security, fix now), **High** (
 
 Report outline: 1) Executive summary (score, business type, scope/date ET, sources used and skipped, top 5 critical issues, top 5 quick wins); 2) Technical; 3) Indexation, sitemaps, robots; 4) Core Web Vitals; 5) On-page; 6) Content and E-E-A-T incl. doorway results; 7) Schema; 8) Images; 9) AI search readiness; 10) Local/GBP with the call-tracking rule; 11) Backlinks if measured; 12) Optional sections; 13) Prioritized action plan; 14) Appendix (URL sample, tools, limitations).
 
-Don't change the live site. Offer drafts (schema, titles, robots suggestions) for Gary to approve.
+Don't change the live site. Offer drafts (schema, titles, robots suggestions) for the owner to approve.
 
 ## Error handling
 - URL unreachable: report it, don't invent content
@@ -145,7 +145,12 @@ Implementing or publishing fixes, building programmatic location pages, stuffed 
 - Honesty gate: run `validate_audit_data.py <audit-data.json> --json` before delivering a report. It fails closed on unlabelled numbers.
 - Keep every guardrail: 3 s pacing, never flag call-tracking phones, no doorway pages, no site changes.
 
-## Box network limits (as found Nov 30, 2026; recheck before relying on them)
-- The box's DNS resolves every public site to 198.18.0.1, a sandbox range. claude-seo's anti-SSRF guard refuses that range, so `fetch_page.py`, `transport_check.py` and `preload_check.py` can fail here. `geo audit` (geo-visibility-score) can't score from the box either. Don't patch the guard. Run those from a machine with normal DNS, or report them as not measured.
-- The documented opt-in `CLAUDE_SEO_LOCAL_TARGETS=<exact hostnames being audited>` gets past the DNS check, but its IP-pinned TLS still fails through the box proxy. Fetch with a plain paced fetcher (3 s gaps) and run `page_checks.py --file` and `parse_html.py --file` offline. A paced-fetch kit is at `/workspace/seo-audits-2026-11-30/tools/`.
-- The box's egress answered 500 for every plain `http://` request, so http to https redirects can't be tested from the box.
+## Platform notes: network limits of the original sandbox (recheck in your environment)
+- The original sandbox's DNS resolves every public site to 198.18.0.1, a sandbox range. claude-seo's anti-SSRF guard refuses that range, so `fetch_page.py`, `transport_check.py` and `preload_check.py` can fail here. `geo audit` (geo-visibility-score) can't score from that sandbox either. Don't patch the guard. Run those from a machine with normal DNS, or report them as not measured.
+- The documented opt-in `CLAUDE_SEO_LOCAL_TARGETS=<exact hostnames being audited>` gets past the DNS check, but its IP-pinned TLS still fails through that sandbox's proxy. Fetch with a plain paced fetcher (3 s gaps) and run `page_checks.py --file` and `parse_html.py --file` offline. A paced-fetch kit is at `<project-dir>/seo-audits-2026-11-30/tools/`.
+- The original sandbox's egress answered 500 for every plain `http://` request, so http to https redirects can't be tested from that sandbox.
+
+## Platform notes: path placeholders
+
+- `$SKILL_FILES` is the folder that holds local clones of the upstream projects this skill wraps (named in its Source line). Netembark's bots keep them in one folder in their own environment. On another platform, clone the upstream repo named in the Source line and point `SKILL_FILES` at its parent folder. If you cannot get the upstream files, the guidance in this file still applies, but the helper scripts and long reference texts are not included in this repository.
+- `<project-dir>` is any persistent folder where you keep work files, and `<skills-dir>` is the folder where these skills are installed.

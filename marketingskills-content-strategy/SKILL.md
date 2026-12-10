@@ -448,7 +448,7 @@ Visual or structured representation of how content interconnects.
 - **launch**: For the ORB channel-type playbook and launch-day distribution
 
 ## Netembark rules for this skill
-- Planning only. Publishing, scheduling and live site edits need Gary's OK and follow website-change-guard.
+- Planning only. Publishing, scheduling and live site edits need the owner's OK and follow website-change-guard.
 - Never recommend doorway pages, mass city or "service in [town]" pages, or keyword stuffing. Topic clusters must each answer a real customer question.
 - Use real data (Search Console, Analytics, the client's own sales calls and reviews) for topic priority. Label anything else as an assumption, and never invent search volumes.
 - Netembark's own content points CTAs to netembark.com and carries no pricing. Client content uses that client's approved pages.

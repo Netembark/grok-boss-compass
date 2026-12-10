@@ -167,8 +167,8 @@ Use the checklist above. Most companies do this in an afternoon and forget about
 PR earns the highest-ceiling links but takes the most effort. For reclamation, partner pages, best-X lists, and the rest of a link program, use the **link-building** skill and treat PR as one of its tactics.
 
 ## Netembark rules for this skill
-- Everything here is a draft for Gary's review. Never send a pitch, press release, reporter reply or podcast application, and never post, without his explicit OK for that exact message.
-- No invented quotes, statistics, awards or results. Every claim needs a source Gary can point to.
-- When mentioning Gary's Forbes feature, use the wording "Featured in Forbes" with no award date. Netembark's Google badge wording is "Google Premier Partner 2016-2023, verified Google Partner today".
+- Everything here is a draft for the owner's review. Never send a pitch, press release, reporter reply or podcast application, and never post, without his explicit OK for that exact message.
+- No invented quotes, statistics, awards or results. Every claim needs a source the owner can point to.
+- When mentioning the owner's Forbes feature, use the wording "Featured in Forbes" with no award date. Netembark's Google badge wording is "Google Premier Partner 2016-2023, verified Google Partner today".
 - Reporter-query services (Qwoted, Featured, SourceBottle, Help a B2B Writer) are listed in weekly-backlink-checklist. Respect that skill's white-hat rules: no paid or reciprocal link schemes.
-- The upstream text targets software products. Adapt the angles to a marketing agency, Gary's book, or a client's practice, and keep client confidences out of pitches.
+- The upstream text targets software products. Adapt the angles to a marketing agency, the owner's book, or a client's practice, and keep client confidences out of pitches.

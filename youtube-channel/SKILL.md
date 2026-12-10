@@ -26,9 +26,13 @@ Adapted from youtube-agent-skill by Jake Schincariol (https://github.com/jakesch
 | `yt-audit` | A whole-channel audit ending in ONE fix |
 
 ## Voice
-Every mode reads a voice file. The template is `templates/voice.md`. Keep one voice file per channel in `/workspace/youtube/voice/<channel>.md` (for example `netembark.md`), filled in from the channel's own videos. Write it before first use.
+Every mode reads a voice file. The template is `templates/voice.md`. Keep one voice file per channel in `<project-dir>/youtube/voice/<channel>.md` (for example `netembark.md`), filled in from the channel's own videos. Write it before first use.
 
 ## Rules
 - These modes write; nothing gets published, uploaded or replied to without the owner's explicit OK. Comment replies are drafts.
 - Don't invent stats, view counts or claims. Pull real numbers from YouTube Studio, TubeAlfred or the owner's exports.
 - Follow the owner's standing preferences for each channel's videos, such as pacing, CTAs and branding.
+
+## Platform notes: path placeholders
+
+- `<project-dir>` is any persistent folder where you keep work files (replace it with a real path in your environment). `<skills-dir>` is the folder where these skills are installed.

@@ -7,8 +7,7 @@ description: >-
   Complements `new-account-seo-audit` rather than replacing it.
 license: MIT
 compatibility: >-
-  Works with Grok Bot and any Agent-Skills-compatible client. Live ad-account
-  actions run through the installed user-Adspirer connector.
+  Works with any Agent-Skills-compatible client. Live ad-account actions run through an installed ad-platform connector (see Platform notes).
 metadata:
   author: Adspirer (adapted for Netembark)
   version: 1.0.0-netembark
@@ -19,24 +18,23 @@ metadata:
 ---
 # Agency New Client Onboarding
 
-## Netembark setup
-
+## Platform notes (Netembark / Grok Bot setup; adapt or skip on other platforms)
 Adapted from the Adspirer skill of the same id for Netembark LLC, a paid-ads and SEO/AEO agency. Source and license are unchanged.
 
 - **License:** MIT. Copyright (c) 2025-2026 Adspirer.
 - **Source:** https://www.adspirer.com/skills/client-onboarding (raw: https://www.adspirer.com/skills/client-onboarding.md). Upstream repo: https://github.com/amekala/ads-mcp.
 
-**This skill reads live ad accounts through the Composio connector (MCP namespace `user-Composio`)**, and GA4 through Composio's Google Analytics toolkit when the property is visible to the connection. Route: `COMPOSIO_SEARCH_TOOLS` (describe the read; it returns tool slugs and each toolkit's connection status) → `COMPOSIO_GET_TOOL_SCHEMAS` for the returned slugs → `COMPOSIO_MULTI_EXECUTE_TOOL`. Only run a toolkit's tools when it shows an ACTIVE connection. Never guess a slug. Don't add, remove or re-link connections yourself, and don't install plugins or sign up for anything. If the toolkit is missing, not connected, or can't see the named account, stop and report that. Don't bypass auth through the browser, Shell, or cookies.
+**This skill reads live ad accounts through the Composio connector (an MCP server)**, and GA4 through Composio's Google Analytics toolkit when the property is visible to the connection. Route: `COMPOSIO_SEARCH_TOOLS` (describe the read; it returns tool slugs and each toolkit's connection status) → `COMPOSIO_GET_TOOL_SCHEMAS` for the returned slugs → `COMPOSIO_MULTI_EXECUTE_TOOL`. Only run a toolkit's tools when it shows an ACTIVE connection. Never guess a slug. Don't add, remove or re-link connections yourself, and don't install plugins or sign up for anything. If the toolkit is missing, not connected, or can't see the named account, stop and report that. Don't bypass auth through the browser, Shell, or cookies.
 
 **Composio routes (checked Dec 9, 2026; re-run `COMPOSIO_SEARCH_TOOLS` to confirm slugs and params before use):**
 - Google Ads, toolkit `googleads`, ACTIVE (two connected logins; use the one whose `GOOGLEADS_LIST_ACCESSIBLE_CUSTOMERS` list includes the client's account). Reads: `GOOGLEADS_LIST_ACCESSIBLE_CUSTOMERS`, `GOOGLEADS_LIST_SUB_ACCOUNTS`, `GOOGLEADS_SEARCH_STREAM_GAQL` / `GOOGLEADS_SEARCH_GAQL` (GAQL on `campaign`, `ad_group`, `ad_group_ad`, `ad_group_criterion`, `campaign_criterion`, `keyword_view`, `search_term_view`, `campaign_budget`, `conversion_action`, `change_event`), `GOOGLEADS_GET_RMF_REPORT` (bounded report templates for campaign, ad, keyword and search-term reports), `GOOGLEADS_GET_CAMPAIGN_BY_ID` / `GOOGLEADS_GET_CAMPAIGN_BY_NAME`, and Keyword Planner `GOOGLEADS_GENERATE_KEYWORD_IDEAS` / `GOOGLEADS_GENERATE_KEYWORD_HISTORICAL_METRICS` / `GOOGLEADS_GENERATE_KEYWORD_FORECAST_METRICS`. Pull metrics per client (non-manager) account: a manager account returns REQUESTED_METRICS_FOR_MANAGER. Start with a minimal SELECT and a small LIMIT, then widen. `change_event` only reaches back about 30 days; older change history needs the Google Ads UI.
 - GA4, toolkit `google_analytics`, ACTIVE: `GOOGLE_ANALYTICS_RUN_REPORT`, `GOOGLE_ANALYTICS_BATCH_RUN_REPORTS`, `GOOGLE_ANALYTICS_GET_METADATA` (the separate Google Analytics connector also works).
-- Meta Ads (`metaads`), Microsoft Advertising (`microsoft_advertising`), TikTok Ads (`tiktok_ads`) and LinkedIn Ads (`linkedin_ads`): Composio has tools for them (for example `METAADS_GET_INSIGHTS`, `METAADS_LIST_CAMPAIGNS`, `METAADS_READ_ADSETS`, `METAADS_LIST_ADS`), but none of them had an ACTIVE connection on Dec 9, 2026. Re-check, and if a platform is still not connected, report it as not connected and ask Gary to connect it. Don't fall back to the browser.
-- Write tools (`GOOGLEADS_MUTATE_*`, `GOOGLEADS_BATCH_MUTATE`, `METAADS_CREATE_*`, `METAADS_UPDATE_*`) run only where this skill allows a change and only after Gary approves that exact change.
+- Meta Ads (`metaads`), Microsoft Advertising (`microsoft_advertising`), TikTok Ads (`tiktok_ads`) and LinkedIn Ads (`linkedin_ads`): Composio has tools for them (for example `METAADS_GET_INSIGHTS`, `METAADS_LIST_CAMPAIGNS`, `METAADS_READ_ADSETS`, `METAADS_LIST_ADS`), but none of them had an ACTIVE connection on Dec 9, 2026. Re-check, and if a platform is still not connected, report it as not connected and ask the owner to connect it. Don't fall back to the browser.
+- Write tools (`GOOGLEADS_MUTATE_*`, `GOOGLEADS_BATCH_MUTATE`, `METAADS_CREATE_*`, `METAADS_UPDATE_*`) run only where this skill allows a change and only after the owner approves that exact change.
 
 Netembark rules that override any conflicting step below:
 
-- Approvals count only in Gary's own words. An agent's relay is never approval. Client ad account changes — including creating paused campaigns, adding negatives, budget or bid edits, pauses, status changes, and enabling anything — need Gary's explicit approval of the exact change before they are applied.
+- Approvals count only in the owner's own words. An agent's relay is never approval. Client ad account changes — including creating paused campaigns, adding negatives, budget or bid edits, pauses, status changes, and enabling anything — need the owner's explicit approval of the exact change before they are applied.
 - Conversions, unless the client is a documented e-commerce or ROAS account, are counted as calls, form submissions, and booked consults. Do not treat page views, button clicks, or soft engagement as the primary result.
 - Never flag call-tracking phone mismatches (the number on the site or in an ad vs the tracking number) as a problem.
 - No doorway pages or keyword stuffing in any recommended landing page, ad copy, or keyword plan.
@@ -45,7 +43,7 @@ Netembark rules that override any conflicting step below:
 - Microsoft Advertising, TikTok and LinkedIn are in scope only when their Composio toolkit (`microsoft_advertising`, `tiktok_ads`, `linkedin_ads`) shows an ACTIVE connection, even when the upstream skill text lists only Google, Meta, TikTok, LinkedIn, or Amazon. None was connected on Dec 9, 2026, so say a platform was skipped as not connected rather than leaving it out silently.
 - Do not change any account, install anything, or sign up for any service while only drafting or auditing.
 
-Do not create even paused campaigns in a live client account until Gary approves the exact plan. Do not send Slack or email from this skill. If the engagement includes SEO or the website, run `new-account-seo-audit` alongside this.
+Do not create even paused campaigns in a live client account until the owner approves the exact plan. Do not send Slack or email from this skill. If the engagement includes SEO or the website, run `new-account-seo-audit` alongside this.
 
 ## Use this when
 
@@ -77,8 +75,8 @@ This is for onboarding a new client onto existing or newly created accounts. It 
 1. **Inventory what exists rather than what was described.** List every ad account across the platforms in scope, including dormant ones, and read each account's status, currency, timezone, and any campaigns still sitting in it. A new client rarely means an empty account — old campaigns, a lapsed payment method, or a policy strike are common and all of them affect what can launch. Record the currency and timezone now, because every number reported later depends on them.
 2. **Audit conversion tracking before touching campaigns.** Check that the conversion signals each platform relies on are actually firing, deduplicated where both browser and server events exist, and attributed to the right actions. This comes before planning deliberately: launching onto broken tracking produces a month of spend nobody can defend, and the fix usually needs a client-side developer whose time has to be booked early. Report what is broken, what is merely suboptimal, and who has to fix each one. Never flag call-tracking phone mismatches. Treat calls, forms, and booked consults as the primary conversion set unless the client is a documented e-commerce account.
 3. **Establish what would block a launch.** Check for policy disapprovals, account restrictions, billing validity, and any category rules that constrain targeting. Surface these while there is still time to resolve them rather than discovering them at launch. Confirm the stated budget and goal are realistic against whatever history the accounts hold, and say so plainly if they are not.
-4. **Build the first plan against the findings.** Propose the initial campaign structure sized to the stated budget and goal, informed by what the audit found rather than by a standard template. Where tracking gaps mean a goal cannot be measured yet, either propose a measurable interim goal or recommend delaying that part of the launch — do not build a campaign optimizing toward a signal that is not working. Present the plan as a proposal. Do not create campaigns — even paused — in a live client account until Gary explicitly approves the exact plan. After that approval, build them paused; nothing is enabled in this step. Destination URLs for Netembark's own ads point to netembark.com; for client work, use the client's approved landing pages. Do not propose doorway pages or keyword-stuffed location pages.
-5. **Agree the cadence and hand over.** Present the inventory, the tracking findings with owners, the launch blockers, and the proposed plan together, and agree the reporting rhythm and what each report will contain. Do not post the summary to Slack or email it to the client from this skill; deliver it in the conversation. Enabling any campaign is a separate, explicit approval from Gary after he has seen the plan.
+4. **Build the first plan against the findings.** Propose the initial campaign structure sized to the stated budget and goal, informed by what the audit found rather than by a standard template. Where tracking gaps mean a goal cannot be measured yet, either propose a measurable interim goal or recommend delaying that part of the launch — do not build a campaign optimizing toward a signal that is not working. Present the plan as a proposal. Do not create campaigns — even paused — in a live client account until the owner explicitly approves the exact plan. After that approval, build them paused; nothing is enabled in this step. Destination URLs for Netembark's own ads point to netembark.com; for client work, use the client's approved landing pages. Do not propose doorway pages or keyword-stuffed location pages.
+5. **Agree the cadence and hand over.** Present the inventory, the tracking findings with owners, the launch blockers, and the proposed plan together, and agree the reporting rhythm and what each report will contain. Do not post the summary to Slack or email it to the client from this skill; deliver it in the conversation. Enabling any campaign is a separate, explicit approval from the owner after he has seen the plan.
 
 ## Fixed checks
 
@@ -92,7 +90,7 @@ This is for onboarding a new client onto existing or newly created accounts. It 
 
 ## Stop conditions
 
-- **Success:** accounts inventoried, tracking audited with owners assigned, first-campaign plan proposed (and, only after Gary's explicit approval, built paused), and a reporting cadence agreed.
+- **Success:** accounts inventoried, tracking audited with owners assigned, first-campaign plan proposed (and, only after the owner's explicit approval, built paused), and a reporting cadence agreed.
 - **No change needed:** the accounts are already healthy and correctly tracked, and onboarding reduces to agreeing the plan and cadence.
 - **Blocked — access:** access has not been granted to one or more accounts in scope, and proceeding would produce a partial and misleading picture.
 - **Blocked — tracking:** conversion tracking is broken and the goal depends on it. Report it and hold the affected launch rather than spending against a signal that does not work.
@@ -102,7 +100,7 @@ This is for onboarding a new client onto existing or newly created accounts. It 
 
 ## Approval boundaries
 
-This skill reads account state and builds campaigns paused. It does not create, enable, or spend on campaigns until Gary approves the exact plan in his own words — every launch requires its own explicit approval after he has seen the plan. It cannot install or repair tags, pixels, or tag-manager containers, change the client's website, fix billing, appeal a policy decision, grant its own account access, or produce creative. Those are named with an owner and a reason, because the value of the onboarding audit is an honest list of what must be fixed by whom, not an implied promise that it has been handled. Do not send Slack or email from this skill.
+This skill reads account state and builds campaigns paused. It does not create, enable, or spend on campaigns until the owner approves the exact plan in his own words — every launch requires its own explicit approval after he has seen the plan. It cannot install or repair tags, pixels, or tag-manager containers, change the client's website, fix billing, appeal a policy decision, grant its own account access, or produce creative. Those are named with an owner and a reason, because the value of the onboarding audit is an honest list of what must be fixed by whom, not an implied promise that it has been handled. Do not send Slack or email from this skill.
 
 ## What you get
 

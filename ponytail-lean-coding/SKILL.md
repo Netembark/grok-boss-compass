@@ -7,7 +7,7 @@ description: >-
 ---
 # Ponytail: lean coding (cleaned from DietrichGebert/ponytail, MIT)
 
-Source: `/home/box/skill-files/ponytail/skills/` (the `ponytail`, `ponytail-review`, `ponytail-audit`, `ponytail-debt` skills). Only the generic rules are kept here.
+Source: `$SKILL_FILES/ponytail/skills/` (the `ponytail`, `ponytail-review`, `ponytail-audit`, `ponytail-debt` skills). Only the generic rules are kept here.
 
 **Precedence:** this only shapes how much code to write. It never relaxes the user's approval rules or the `website-change-guard` skill. Backups, "no site changes without OK", draft-first and approval gates still apply; "lazy" never means skipping a safety or approval step.
 
@@ -41,3 +41,8 @@ Order: correct, safe, holds under load, tested, fast, lean. Read the diff plus t
 
 ## Omitted on purpose
 Hooks, statusline, session-transcript importers, slash-command and plugin plumbing, install scripts, benchmarks.
+
+## Platform notes: path placeholders
+
+- `$SKILL_FILES` is the folder that holds local clones of the upstream projects this skill wraps (named in its Source line). Netembark's bots keep them in one folder in their own environment. On another platform, clone the upstream repo named in the Source line and point `SKILL_FILES` at its parent folder. If you cannot get the upstream files, the guidance in this file still applies, but the helper scripts and long reference texts are not included in this repository.
+- `<project-dir>` is any persistent folder where you keep work files, and `<skills-dir>` is the folder where these skills are installed.

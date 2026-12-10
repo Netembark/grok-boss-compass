@@ -247,8 +247,8 @@ builder check.
 
 **Where it goes:** in a software repo,
 `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`, committed.
-Otherwise, save it under the project's workspace folder on the box (e.g.
-`/workspace/<project>/design-YYYY-MM-DD.md`) and say where. Your human partner's
+Otherwise, save it under the project's workspace folder (e.g.
+`<project-dir>/<project>/design-YYYY-MM-DD.md`) and say where. Your human partner's
 preferences override both.
 
 **Builder check** (for a project): dispatch a fresh subagent with
@@ -318,7 +318,11 @@ question about a UI topic isn't automatically a visual question.
 
 If they accept, show mockups in a way they can actually open: a Page
 (follow the canvas skill), an HTML file rendered to a screenshot and
-sent in chat, or a generated image. The box's localhost is not reachable
+sent in chat, or a generated image. A sandbox's localhost may not be reachable
 from the user's own computer, so the upstream local server
 (`original/visual-companion.md`, `original/scripts/`) is only for a user
-watching the box desktop; don't start it otherwise.
+watching the sandbox desktop; don't start it otherwise.
+
+## Platform notes: path placeholders
+
+- `<project-dir>` is any persistent folder where you keep work files (replace it with a real path in your environment). `<skills-dir>` is the folder where these skills are installed.

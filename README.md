@@ -6,6 +6,30 @@ Private library of the skills Grok Boss and the other Netembark bots use (market
 
 Some skills are adapted from MIT-licensed (or similarly permissive) upstream projects. Those folders keep their original license notices (`LICENSE`, `LICENSE-MIT`, `NOTICE.md` or `original/LICENSE`) or credit their MIT sources inside `SKILL.md`; keep those notices in every copy. Netembark-specific rules and edits are private to Netembark LLC.
 
+## Using these skills
+
+Every skill follows the open [Agent Skills](https://agentskills.io) format: a folder named after the skill with a `SKILL.md` (YAML frontmatter with `name` and `description`, then instructions) and optional helper files. Install a skill by copying its whole folder (not just `SKILL.md`) to the place your tool reads. Start a new session afterward so the tool rescans.
+
+| Tool | Where the skill folders go | Notes |
+|---|---|---|
+| **Claude Code** | `~/.claude/skills/<name>/SKILL.md` (all projects) or `.claude/skills/<name>/SKILL.md` (one project, commit it) | Auto-loads by description, or type `/<name>`. Run `/skills` to list; `claude plugin validate .claude/skills` checks the format. |
+| **Claude.ai / Claude desktop** | Zip the skill folder so the folder is at the top level of the zip (`zip -r my-skill.zip my-skill/`), then upload it under Customize > Skills > Add > Upload skill (or claude.ai/plugins > Add > Upload plugin) | Needs "Code execution and file creation" on in Settings > Capabilities. Uploaded skills are private to your account; upload one zip per skill. |
+| **Claude API** | Upload through the Skills API, same zip layout | Skills there cannot install extra packages at runtime. |
+| **OpenAI Codex (CLI, IDE, app)** | `.agents/skills/<name>/SKILL.md` in the repo (Codex scans from the working folder up to the repo root), or `~/.agents/skills/<name>/` for all repos | Use `$<name>` or `/skills`, or let Codex match the description. Put the contents of `AGENTS.md` at your repo root for always-on guidance. Restart Codex after adding skills. |
+| **ChatGPT** | Plugins > Skills > Add > Upload from your computer, using the zipped skill folder | If skills are not available on your plan, paste a `SKILL.md` into the chat or a custom GPT's instructions and attach its helper files. |
+| **Gemini CLI** | `.gemini/skills/<name>/` or `.agents/skills/<name>/` in a project, or `~/.gemini/skills/` or `~/.agents/skills/` for all projects | Use `/skills list` and `/skills reload`, or `gemini skills install <git-url>`. For always-on guidance, add a `GEMINI.md` containing the line `@AGENTS.md` (Gemini CLI imports files with the `@file.md` syntax). |
+| **Cursor** | `.cursor/skills/<name>/` or `.agents/skills/<name>/` in a project, or `~/.cursor/skills/` or `~/.agents/skills/` for all projects (Cursor also reads `.claude/skills/` and `.codex/skills/`) | Invoke with `/<name>`, or let the agent decide from the description. Skills show under Cursor Settings > Rules > Agent Decides. Short always-on rules can go in `.cursor/rules` or a root `AGENTS.md`. |
+| **Any other agent** | Paste the `SKILL.md` into the prompt and attach its helper files | See `AGENTS.md`. |
+
+Tips:
+
+- Symlink instead of copying so updates stay in one place, for example `ln -s "$PWD/taste-design" ~/.claude/skills/taste-design`.
+- Install only the skills you need. Each installed skill's description is loaded into the agent's context at session start.
+- Sections titled "Platform notes" describe the original Netembark / Grok Bot setup (connectors, sandbox limits, path placeholders such as `$SKILL_FILES` and `<project-dir>`). Adapt or skip them on other platforms. Wrapper skills that read upstream project files name the upstream repo in their Source line; clone it and set `SKILL_FILES` to its parent folder.
+- Check the library any time with `python3 scripts/validate_skills.py` (needs `pip install pyyaml`).
+
+Docs checked Dec 10, 2026: [Claude Code skills](https://code.claude.com/docs/en/skills), [Claude: create custom skills](https://claude.com/docs/skills/how-to), [Codex skills](https://developers.openai.com/codex/skills), [Gemini CLI skills](https://geminicli.com/docs/cli/skills/), [Cursor skills](https://cursor.com/docs/context/skills).
+
 ## Skills (100)
 
 | Skill | What it's for | License notice |
@@ -113,4 +137,4 @@ Some skills are adapted from MIT-licensed (or similarly permissive) upstream pro
 
 ## Syncing
 
-Source of truth on the bot box: `/home/box/agent-data/workflows`. See `SYNC.md`.
+The repository lives at https://github.com/Netembark/grok-boss-compass (private). The working copy used by the bots is synced to it as described in `SYNC.md`. Run `python3 scripts/validate_skills.py` before every push.

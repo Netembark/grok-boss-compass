@@ -7,7 +7,7 @@ description: >-
 ---
 # ffmpeg video editing (MIT)
 
-Source: `/home/box/skill-files/ffmpeg-skill/` from github.com/kajisho5/ffmpeg-skill (v3.10.1).
+Source: `$SKILL_FILES/ffmpeg-skill/` from github.com/kajisho5/ffmpeg-skill (v3.10.1).
 Read `SKILL.md` (and `skills/ffmpeg-skill/SKILL.md`) for the 42 recipes and their scripts.
 Ignore the repo's `.claude/skills/` folder (that is dev tooling for the repo itself).
 
@@ -22,7 +22,7 @@ Ignore the repo's `.claude/skills/` folder (that is dev tooling for the repo its
 - Local only, no paid APIs. Don't upload or post anything without the owner's OK.
 
 ## Update notes (Nov 30, 2026 versions; apply these over older text above)
-- Change the Source line to: `Source: /home/box/skill-files/ffmpeg-skill/ from github.com/kajisho5/ffmpeg-skill (v4.37.2, MIT, copied 2026-11-30).`
+- Change the Source line to: `Source: $SKILL_FILES/ffmpeg-skill/ from github.com/kajisho5/ffmpeg-skill (v4.37.2, MIT, copied 2026-11-30).`
 - Replace "Read `SKILL.md` (and `skills/ffmpeg-skill/SKILL.md`) for the 42 recipes and their scripts." with: "Read `SKILL.md` (and `skills/ffmpeg-skill/SKILL.md`) for the recipes. Scripts are in `scripts/`."
 - Keep the `.claude/` ignore line, and add `.agents/` and `.codex-plugin/`. These weren't copied because they're dev-only.
 - Add to Steps:
@@ -32,3 +32,8 @@ Ignore the repo's `.claude/skills/` folder (that is dev tooling for the repo its
   - "Finding a moment: `scenes.py --find "word" --words words.json` finds when a word is said."
   - "Audio: a true-peak limiter, parametric EQ, pan and gain envelope are available. Still target about -14 LUFS for social with a true peak of -1 dBTP or lower."
 - Add to Guardrails: "Leave the usage record off (don't set `FFMPEG_SKILL_USAGE_LOG`). Don't run `npx ffmpeg-skill setup` or `bin/install.js`." Also add: "Client videos are made in Canva, and HeyGen is only for Netembark's own videos. Never use Muapi. CTAs in Netembark videos point to netembark.com."
+
+## Platform notes: path placeholders
+
+- `$SKILL_FILES` is the folder that holds local clones of the upstream projects this skill wraps (named in its Source line). Netembark's bots keep them in one folder in their own environment. On another platform, clone the upstream repo named in the Source line and point `SKILL_FILES` at its parent folder. If you cannot get the upstream files, the guidance in this file still applies, but the helper scripts and long reference texts are not included in this repository.
+- `<project-dir>` is any persistent folder where you keep work files, and `<skills-dir>` is the folder where these skills are installed.

@@ -14,7 +14,7 @@ Write implementation plans for an engineer who has not seen this codebase or thi
 
 **Context:** For code, work on a branch or worktree per the code-changes / source-control skills. For live client sites, plan against the test copy or staging and follow website-change-guard.
 
-**Save plans to:** in a repo, `docs/superpowers/plans/YYYY-MM-DD-<feature-name>.md`; otherwise `/workspace/<project>/PLAN-YYYY-MM-DD.md` on the box
+**Save plans to:** in a repo, `docs/superpowers/plans/YYYY-MM-DD-<feature-name>.md`; otherwise `<project-dir>/<project>/PLAN-YYYY-MM-DD.md`
 - (User preferences for plan location override this default)
 
 ## Scope Check
@@ -211,3 +211,7 @@ them to review the plan and choose an execution method before implementation.
 
 **If Native chosen:**
 - **REQUIRED SUB-SKILL:** Use native execution (you do each task in order, then one fresh reviewer)
+
+## Platform notes: path placeholders
+
+- `<project-dir>` is any persistent folder where you keep work files (replace it with a real path in your environment). `<skills-dir>` is the folder where these skills are installed.
