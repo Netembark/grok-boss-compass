@@ -30,7 +30,7 @@ Tips:
 
 Docs checked Dec 10, 2026: [Claude Code skills](https://code.claude.com/docs/en/skills), [Claude: create custom skills](https://claude.com/docs/skills/how-to), [Codex skills](https://developers.openai.com/codex/skills), [Gemini CLI skills](https://geminicli.com/docs/cli/skills/), [Cursor skills](https://cursor.com/docs/context/skills).
 
-## Skills (100)
+## Skills (101)
 
 | Skill | What it's for | License notice |
 |---|---|---|
@@ -58,6 +58,7 @@ Docs checked Dec 10, 2026: [Claude Code skills](https://code.claude.com/docs/en/
 | [client-onboarding](client-onboarding/SKILL.md) | Use when a newly signed paid-media client needs onboarding: inventory the accounts they actually have, audit tracking before any launch, surface blockers, propose a first campaign plan, and agree a reporting cadence. |  |
 | [collect-sources](collect-sources/SKILL.md) | Use when building or restoring a book's source library: finding a source, adding it to the bibliography, downloading a legal copy into the local cache, or OCRing a scan. |  |
 | [competitor-ad-library](competitor-ad-library/SKILL.md) | Use when building a competitor ad library for a client or your own business (pull rivals' live ads from Google Ads Transparency Center and Meta Ad Library, catalog and rank them), turning it into a teardown or pitch, or generating new ads that must beat the competitors' best before they go into an account as paused drafts. | NOTICE.md |
+| [content-gap-strategy](content-gap-strategy/SKILL.md) | Use when planning high-converting SEO and AEO (AI answer) content that beats top-ranking pages through real information gain — auditing top 10 Google and YouTube competitors into a coverage matrix, mining unanswered buyer questions from Reddit, forums, sales calls, and reviews, and producing a writer-ready brief. |  |
 | [cross-model-build-loop](cross-model-build-loop/SKILL.md) | Use on bigger coding or website builds (new tools, apps, landing pages, integrations) to have one model plan and build while a different model reviews the plan and inspects the result, so whoever built it never grades it. | MIT sources credited in SKILL.md |
 | [crypto-spot-trading-rules](crypto-spot-trading-rules/SKILL.md) | Use when an agent day-trades a spot crypto portfolio on its own: fee-aware entries and exits, cost-basis tracking, falling-market filter, ATR thresholds, and circuit breakers. |  |
 | [design-cover](design-cover/SKILL.md) | Use when making, checking, or comparing a KDP print wrap or ebook cover from the book's design file, including typography, spine, and print-safety checks. |  |
