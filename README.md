@@ -30,13 +30,14 @@ Tips:
 
 Docs checked Dec 10, 2026: [Claude Code skills](https://code.claude.com/docs/en/skills), [Claude: create custom skills](https://claude.com/docs/skills/how-to), [Codex skills](https://developers.openai.com/codex/skills), [Gemini CLI skills](https://geminicli.com/docs/cli/skills/), [Cursor skills](https://cursor.com/docs/context/skills).
 
-## Skills (102)
+## Skills (103)
 
 | Skill | What it's for | License notice |
 |---|---|---|
 | [ad-copywriting](ad-copywriting/SKILL.md) | Use when you need a true copywriting job, not a copy-edit pass: platform-correct ad copy variations (headlines, primary text, CTAs) for Meta, Google RSA, and LinkedIn, grounded in a real offer and audience, with angle rationale. |  |
 | [agency-monthly-report](agency-monthly-report/SKILL.md) | Use when drafting a monthly client report that leads with business outcomes, treats completed work as evidence, and includes a next-month plan with one client action. |  |
 | [agency-positioning-2](agency-positioning-2/SKILL.md) | Use when helping an agency niche down or write a clear 'we are the agency that X for Y' positioning statement, or when a generalist offer is hurting pricing and differentiation. |  |
+| [ai-watermark-remover](ai-watermark-remover/SKILL.md) | Use when written content (blog posts, web copy, ads, emails, scripts, books, Markdown or HTML files) needs a final check for hidden Unicode characters or invisible AI text watermarks before delivery or publishing. | LICENSE |
 | [ai-visual-prompting](ai-visual-prompting/SKILL.md) | Use when writing prompts for AI image or video generation or editing (GenerateImage, GenerateVideo, Nano Banana, GPT Image, Veo, Kling, Seedance): consistent characters, product shots, image edits, shot language and camera moves. |  |
 | [anatomy-interactive-explainer](anatomy-interactive-explainer/SKILL.md) | Use when someone wants an isometric illustration, interactive explainer or premium technical figure showing how a system, algorithm or component works, built as a detailed working machine in SVG (optional WebGL/3D), for docs, blog posts, landing pages or print sheets. |  |
 | [antislop](antislop/SKILL.md) | Use when building or reviewing any website, landing page, app screen or UI, to keep it from looking generic AI-made and from shipping fake or dead content: hard gates (honest content, working controls, mobile, contrast, keyboard, accessibility, verified before delivery), purpose-tested style choices, app and dashboard defaults, motion, performance, and the delivery checklist. | MIT sources credited in SKILL.md |
