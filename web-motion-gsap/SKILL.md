@@ -265,11 +265,12 @@ Init order: text reveals, scroll reveals, image reveals, parallax, galleries, st
 1. Reduced motion on (DevTools rendering emulation): content visible, no Lenis, no pin, no parallax.
 2. JavaScript disabled: all text and images visible.
 3. Mobile (real device or throttled emulation at 4x CPU slowdown): smooth scroll, no jank, pinned sections do not overlap the next section, no horizontal overflow, hover and cursor effects off on touch.
-4. Lighthouse or PageSpeed on mobile before and after: LCP under 2.5 s, INP under 200 ms, CLS under 0.1, and no score regression versus the baseline.
-5. Keyboard: tab order and focus rings intact, anchor links and in-page search land correctly (Lenis `anchors: true`), nested scrollers work.
-6. No layout properties animated during scroll; `markers` removed; no console errors.
-7. The page still reads well with all decorative motion removed.
-8. Live client sites: ledger updated per website-change-guard.
+4. Scroll-checkpoint visual QA (0%, 25%, 50%, 75%, 100%): on scroll-driven or pinned builds, capture desktop and mobile screenshots at 0%, 25%, 50%, 75% and 100% scroll progress (after `ScrollTrigger.refresh()` settles) to confirm nothing stays stuck invisible (`autoAlpha: 0`), clips, overlaps the next section, or breaks mid-scrub.
+5. Lighthouse or PageSpeed on mobile before and after: LCP under 2.5 s, INP under 200 ms, CLS under 0.1, and no score regression versus the baseline.
+6. Keyboard: tab order and focus rings intact, anchor links and in-page search land correctly (Lenis `anchors: true`), nested scrollers work.
+7. No layout properties animated during scroll; `markers` removed; no console errors.
+8. The page still reads well with all decorative motion removed.
+9. Live client sites: ledger updated per website-change-guard.
 
 ## Do not
 - Put ScrollTrigger on a child tween or nest ScrollTriggered animations in a parent timeline.
