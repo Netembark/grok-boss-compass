@@ -109,6 +109,8 @@ a written guarantee policy, a certification, a citable study or dataset.
 A declined claim with an unlock path is an action item for the client;
 without one it's a dead end.
 
+**Source-bound claims check.** Before delivery, take each material claim on the page (a result, number, credential, award, comparison, guarantee, timeframe, service area, eligibility, or superlative) and trace it to its approved source: the client's site, brief, documented results, reviews, or product context. Stop where the evidence stops: if the source supports a narrower statement, write the narrower one (a service that covers one area does not support "covers every area"; one client's result does not support "typical results"). If no source supports a claim, decline it using the unlock rule above or mark it `[NEED: proof]`. Run this on every healthcare, legal, and financial page.
+
 ---
 
 ## Writing Style Rules

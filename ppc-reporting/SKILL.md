@@ -87,6 +87,27 @@ Use this at the start of each calendar month (or per contract-defined reporting 
 
 10. Before finalizing, re-verify every number in the draft against a fresh pull from the live account data (not the numbers cached from step 2-3) — catches any mid-draft platform data revision (Google and Meta both revise conversion counts retroactively for several days after month-end; pulling a report on day 1-3 of the new month risks stale numbers settling differently by day 5-7).
 
+## Pre-run check for recurring reports
+
+Run this before a scheduled or recurring report is produced:
+
+1. Every required source is present and reachable: each in-scope platform's data, the goal or target on file, the comparison period, and GA4 if the report normally uses it.
+2. Spend, traffic, conversion, and revenue data share one data cutoff, and the period is closed (or explicitly marked in-flight).
+3. No KPI, conversion, or goal definition changed since the last report without that change being noted and approved.
+
+If any check fails, write a short exception note instead of a final recommendation: what is missing or changed, why it blocks a recommendation, and what is needed to finish. Do not draft next-month recommendations on top of a failed check.
+
+## Evidence discipline
+
+Use this when writing the narrative (procedure steps 6 to 9) and again before delivery:
+
+- **Lead with the decision.** The executive summary opens with the clearest decision this month's evidence supports, then the verdict on the month.
+- **Keep evidence types apart.** Label measured findings (platform and GA4 numbers), qualitative signals (client feedback, call notes, sales notes), hypotheses, open questions, and proposed next tests separately. Feedback and notes support a finding; they are not quantified proof.
+- **Show data limits beside the recommendation.** Any missing, partial, or stale data (a platform that stopped reporting, a conversion gap in the last days of the month, a platform not connected) goes next to the recommendation it limits, with how it limits the read. Never fill in or estimate missing values.
+- **Cite sources.** Every material figure and conclusion names where it came from (platform and report, GA4, or the client's notes) and its date range.
+- **No unproven causes.** Keep "what changed" links as correlation unless the change history and data show the cause, and never present a directional signal as a verified explanation.
+- **Trace one key number.** Before delivery, pick the headline number the recommendation depends on, show its calculation, name the exact source (report, rows, or columns), and say how any partial dates were handled. If it can't be reproduced, fix it or flag it.
+
 ## Fixed checks
 - Establish each account's configured timezone **before** reporting any day-bounded number, not only when a day looks dark. If the account timezone differs from the user's, say so explicitly and state which timezone every figure is expressed in — a mismatch silently splits "yesterday" across two calendar days and manufactures both false dark days and false spikes. Never report a daily figure whose timezone basis you have not confirmed.
 - Brand and brand-defense campaigns are expected to show zero or low direct conversions — their return is denied competitor clicks and SERP defense, not last-click conversions. Never classify spend on the advertiser's own brand terms as waste, and never propose excluding or negating them. If brand spend looks genuinely high, raise it as a bid-strategy and impression-share question in prose instead.

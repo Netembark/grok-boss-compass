@@ -86,6 +86,17 @@ Use when you have a written creative brief AND finished (or near-finished) asset
 9. Immediately post-launch, re-pull the ad account to confirm each campaign/ad set actually shows ACTIVE delivery status (not just "not rejected") and that at least one ad per ad set passed policy review — Meta's ad review can silently reject individual ads while the ad set itself shows active, which reads as "launched" but delivers zero impressions.
 10. If **Google Analytics 4** is connected, cross-check that GA4 is recording sessions/conversions from the new campaign UTMs within the first 24-48 hours as a secondary signal against Meta's own pixel data; if not connected, skip this check and rely on Meta reporting alone — note this in the final report.
 
+## Three campaign directions (when the concept is still open)
+
+Use this before choosing creative when the campaign concept or angle is not yet approved. Skip it when the brief already names the approved direction.
+
+1. Develop three genuinely different directions, not three phrasings of one idea. Anchor each in one audience truth (a real pain, objection, or desire from the brief, customer research, reviews, call notes, or past results) and cite where that truth came from.
+2. For each direction, give a one-sentence core idea, its hook style, and its visual approach.
+3. Adapt each direction's message for the channels in play: Meta ad copy and video hooks, plus Google search ads, email, and the landing page headline where relevant. Keep the core idea the same across channels.
+4. For each direction, state its strongest tradeoff, its main risk, and one open question.
+5. Score the directions with a short rubric: fit to the audience truth, clarity of the offer, difference from what is already running, and match to the landing page. Claim accuracy and policy safety are pass/fail gates: a direction that needs an undocumented result, an unapproved claim, or a policy-risk line fails whatever its score. Apply the source-bound claims check in ad-copywriting.
+6. Recommend one direction for the next round, with the evidence and uncertainty behind it, and list what must be approved before production. The recommendation is a draft for review, not approval to build or launch.
+
 ## Fixed checks
 - Brand and brand-defense campaigns are expected to show zero or low direct conversions — their return is denied competitor clicks and SERP defense, not last-click conversions. Never classify spend on the advertiser's own brand terms as waste, and never propose excluding or negating them. If brand spend looks genuinely high, raise it as a bid-strategy and impression-share question in prose instead.
 - Live pixel/CAPI status pulled from the account (EMQ score, last-fired timestamp for the primary event, dedup config) — never inferred from the brief's claim that "tracking is set up."

@@ -11,6 +11,14 @@ Adapted from github.com/SkillMedev/agency-operating-system (MIT, (c) 2026 Alexan
 1. Read `$SKILL_FILES/agency-operating-system/skills/agency-monthly-report/SKILL.md` in full and follow it.
 2. Keep placeholders marked until the author supplies real names, numbers, and case studies.
 
+# Evidence discipline
+- Lead the results section with the clearest decision the month's evidence supports, alongside the client's metric-that-matters.
+- Keep measured findings (platform and analytics numbers), qualitative signals (client feedback, call notes), hypotheses, open questions, and next tests separate and labeled. Feedback supports a result; it is not quantified proof.
+- Put any missing, partial, or stale data next to the result or recommendation it limits, and say how. Never fill in missing values or label an estimate as measured.
+- Tie every material figure and conclusion to its source and date range.
+- State a cause for a miss only when the data or change history supports it; otherwise call it a likely cause or a correlation.
+- Before handing the draft over, trace the headline number back to its source (show the calculation and the exact report or rows) and note how any partial dates were handled.
+
 # Notes for this setup
 - These are operating-system drafts for the author to review. Do not send a proposal, SOW, report, or client email unless the author explicitly approves the exact recipients and text.
 - Do not invent client results. Treat any conversion-rate benchmark as an average, never a guarantee.
