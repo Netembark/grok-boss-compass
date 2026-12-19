@@ -1,9 +1,10 @@
 ---
 name: geo-visibility-score
 description: >-
-  Use when scoring a site from 0 to 100 on visibility in ChatGPT, Perplexity and
-  Google AI Overviews, checking whether AI crawlers can reach it, or drafting
-  llms.txt and schema fix previews for a client report.
+  Use when scoring a site on AI search visibility (ChatGPT, Claude, Perplexity,
+  Google AI Overviews), running a 20–30 buyer-question AEO recommendation and
+  fact-check audit against competitors, checking AI crawler access, or drafting
+  llms.txt, schema, and AEO content-gap briefs for a client report.
 ---
 # AI search visibility score (MIT)
 
@@ -12,20 +13,32 @@ Read `SKILL.md`, then `docs/scoring-rubric.md` and `references/` (`ai-bots-list.
 `princeton-geo-methods.md`, `schema-templates.md`). The CLI is `geo` from the
 `geo-optimizer-skill` package.
 
-claude-seo's `seo-geo` remains the guidance layer; this skill adds the measurable score.
+claude-seo's `seo-geo` remains the guidance layer; this skill adds the measurable score and live buyer-question AEO audit.
 
-## Add-on references (adapted from agency-agents, MIT)
+## Add-on references (adapted from agency-agents & OpenAEO, MIT)
 In `$SKILL_FILES/agency-agents-borrowed/`:
 - `aeo-readiness-scorecard.md`: Discovery / Parsability / Capability score out of 12, 30-day target, Wave 1/2/3 order. Report it alongside the 0-100 score.
 - `ai-crawler-robots.md`: which AI crawlers to allow, decide on, or block; robots.txt, token budget and llms.txt templates.
 - `lost-prompt-fix-pack.md`: prompts where the client isn't cited, plus a 7-day fix pack and day-14 recheck.
 - `agent-friction-map.md`: where AI agents get stuck on booking/contact flows.
 
+## Buyer-question AEO audit & fact-check (adapted from github.com/wespreadjam/openaeo, MIT)
+Technical readiness alone doesn't prove AI recommends the client. Run this live answer audit alongside the technical/crawler checks whenever auditing AEO performance or planning AEO content:
+1. **Build 20–30 buyer questions in two halves:** half using category/service terms and half using the buyer's own plain-English phrasing (pull real wording from Reddit, local forums, GBP Q&As, reviews, and intake/call transcripts where available). For local-service and dealer clients, adapt questions to include core services/models, target city and surrounding competitor towns, pricing/financing/insurance questions, comparisons, and trust/review intent.
+2. **Score recommendations separately from mentions & citations:** Run the prompt set (e.g., via `claude -p` for automated Claude testing, plus optional manual/web checks for ChatGPT/Perplexity/Google AI Overviews — always label which engines were actually tested). For every prompt, record:
+   - **Mentioned** (brand named anywhere),
+   - **Cited** (brand domain linked or quoted),
+   - **Actively Recommended** (positioned as a top/preferred choice — recommendations win customers, not passive mentions),
+   - **Competitor Share of Voice** (which competitors are recommended instead and why: reviews, location coverage, specific service pages, comparison/pricing clarity, third-party citations).
+3. **Fact-check AI claims against the live site:** Compare every concrete fact AI states about the client (services, models/inventory, pricing/offers, locations/service areas, hours, policies, phone/URL) against the live site. Flag every hallucinated, wrong, or outdated claim, trace the likely source (stale page, missing FAQ, or third-party directory), and pair each error with a concrete page-level fix.
+4. **Ranked fix pack & content briefs:** Rank fixes by impact (wrong AI facts, missing buyer-language Q&A pages, outside-town/competitor coverage gaps, AI crawler/robots blocks, weak schema/entity signals) and output writer-ready content briefs (ready for your SEO/content team) plus a repeatable scoring CSV so reruns measure real movement. Never include third-party vendor promotions in reports.
+
 ## Steps
 1. If `geo` is missing, run `pipx install geo-optimizer-skill==4.31.1` (ask first). Never run `install.sh`, `update.sh`, or any curl|bash installer.
 2. Run `GEO_QUIET=1 GEO_NO_PLUGINS=1 geo audit --url <site> --no-plugins --format json --concurrency 1`. Add `--max-pages N`, with N at 10 or fewer for a first pass. Crawls stay throttled. `GEO_QUIET=1` stops the stderr advert for hosted monitoring.
-3. Draft llms.txt and schema or robots fixes as previews only (`geo fix` and `geo schema` without `--apply` or `--inject`).
-4. Calls to action point to the site owner's chosen destination. Keep prices out of public site copy if the business's pricing policy says so (see Customize for your business). Describe partner badges and certifications exactly as currently held, never a lapsed status.
+3. Run the **Buyer-question AEO audit & fact-check** above (20–30 prompts, recommendation vs. mention scoring, competitor share of voice, live-site fact check, and ranked content-gap briefs).
+4. Draft llms.txt and schema or robots fixes as previews only (`geo fix` and `geo schema` without `--apply` or `--inject`).
+5. Calls to action point to the site owner's chosen destination. Keep prices out of public site copy if the business's pricing policy says so (see Customize for your business). Describe partner badges and certifications exactly as currently held, never a lapsed status.
 
 ## Guardrails
 - The paid `citations` command (LLM/SERP API) stays off unless the owner separately approves spending a key. If approved, use `--runs 1` (the default samples 8 times).
