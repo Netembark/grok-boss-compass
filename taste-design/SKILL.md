@@ -10,7 +10,7 @@ description: >-
 # Taste design (MIT) + Anthropic frontend-design principles
 
 Sources:
-- `$SKILL_FILES/taste-skill/skills/taste-skill/SKILL.md` from github.com/Leonxlnx/taste-skill (MIT). Read it and its references in full before designing.
+- `$SKILL_FILES/taste-skill/skills/taste-skill/SKILL.md` from github.com/Leonxlnx/taste-skill (MIT), version 2.6.0. Read it and its references in full before designing. Its sub-skills are in `subskills/` and the writing guide is `$SKILL_FILES/taste-skill/skills/taste-copywriting/SKILL.md`; both are summarized in "Taste Skill 2.6 additions" below.
 - `references/frontend-design.md` (Anthropic, Apache-2.0; license in `references/LICENSE-frontend-design.txt`), merged in from the former frontend-design skill. Read its "Ground your designs in the subject matter", "Restraint and self-critique" and "More on writing in design" sections.
 - Typography rules distilled from github.com/jakubkrehel/skills (better-typography, MIT); see the Typography section below.
 
@@ -60,6 +60,35 @@ Rules for how text renders. They refine taste-skill's type-scale guidance; the c
 - Exact: `font-variant-numeric: tabular-nums` on timers, counters, prices and numeric table columns so digits keep one width and nothing shifts. Leave figures in running prose proportional. Use `oldstyle-nums` only in editorial or long-form serif text where the face ships them, and `slashed-zero` for codes and IDs; both need the font to include those features.
 
 Before finishing a design, scan for: weight 100 to 300 under 18px, px line-heights, fixed-height rows with wrapped text at tight leading, balance on paragraphs, `...` or `--` in copy, stat counters without tabular figures, 14px inputs on mobile, and font weights that are not actually loaded.
+
+## Taste Skill 2.6 additions
+Folded in from taste-skill 2.6.0 (updated Dec 21, 2026): the main guide, its 15 sub-skills in `subskills/`, and the separate Taste Copywriting guide. The 2.6 main guide is short and points to the 2.5 kit (`references/kit.md`) only for existing kit builds. Where a 2.6 suggestion conflicts with the sections above or with a client's brand, the sections above and the brand win. For example, 2.6 allows a serif only for a supplied identity or on request, and our Typography section still lets a serif pairing be a deliberate choice when the brand or the subject supports it.
+
+**Direction and opening (main guide)**
+- The public opening makes the offer and the next step clear in three seconds. One subject or one typographic idea dominates, the words are grouped, and there is at most one short paragraph. Unless asked, prices with terms, captions, choices and controls go below the opening. Keep text alternatives for images.
+- Study three peers past their opening and on their phone layouts. Borrow a relationship (how they pair image and text, how they pace sections), not a look, then close them. Credit licensed work.
+- With Node 22+, `node "<taste-skill folder>/scripts/style.mjs" <kind> "<trade, distinctive facts, desired action>"` shortlists directions (kind: `site`, `product`, `place`, `portfolio`, `software`, `dashboard`; add `--media` for supplied material). Keep about five fits, repeat once with `--from id,id --start --type`, add `--story` for full pages, and build the first viable draw unless the brief or a viewport rules it out. Without Node, sketch desktop and phone by hand. Treat these scripts as optional helpers; never enable the Stop hook.
+- Full websites, landing pages and portfolios: at least eight distinct sections including the opening unless asked for less (navigation, breaks, credits, dialogs and footer don't count). Each section answers one new question with evidence; explain the offer on the first scroll and change scale midway.
+- Software marketing shows one outcome with the live demo, labels and chart together. A portfolio shows role, work, credits and contact. A dashboard starts inside the task, pairs answers with evidence, and has no section quota.
+- Interaction: start from a working example, keep controls next to results, preview the actual difference on labeled buttons, restore choices, focus and position, keep native scroll, keys and touch, and go straight to the result under reduced motion.
+- Finish: adjust width and line breaks before shrinking type. Skip decorative rules, invented marks, routine arrows, repeated giant names, accent italics, 01/02 numbering, eyebrows, uppercase mono labels, card trios, badges and glow. Use original or licensed assets, take color from the material or light, use one-color icons, match photo lighting, and label samples and proposals. Never invent claims, terms, features or success. Check with `look.mjs` (trusted local HTML only) at desktop and phone sizes, compare the weakest view to a peer, and test the main action and keyboard return.
+
+**Sub-skills (open the named sub-skill only when the job calls for it)**
+- `image-direction` and `photographic`: compose photos instead of placing them. One photo leads, filling its section or at least 60% of it; crop with `object-position` so the subject sits on a third and stays whole; put live type in the photo's quiet area with a scrim only where small text crosses a bright part; give a set of three to six pictures three sizes on one grid and grade them into one light; tie each picture to a fact and drop any picture whose absence changes nothing; crop again for phones with `picture`. A library photo stands in for a reference, material or process, never for the client's own room, product or people.
+- `type`: let type carry the structure, try a title break where a name or quantity splits, and test 320px width and large text zoom with translations, prices and menu labels. New logotypes (`sign.mjs`, `cast.mjs`) only when the client has no mark.
+- `brand-mark`: only for a client with no existing identity. One observable feature of the trade or name, one color, one to three filled paths, legible at 16px, the name as selectable text, horizontal lockup on the nav home link and once in the footer, `aria-hidden` on the inline mark next to a visible name. Deliver `mark.svg` and a light/dark `favicon.svg`.
+- `data-picture`: finish "in one second I should see ..." first; use plain text for one number and a table for exact lookup; bars start at zero on one scale; print units and direct labels; label demo data as a sample; a time coincidence supports "after", not "because"; keep a complete static figure and make details keyboard-operable.
+- `illustrate`: drawn pages only (games, mascot apps, illustrated brands). Photographic pages get photos, product UI or type-led sections instead. `mascot` and `character`: only when asked or when a recurring guide has a real job; bind motion to state changes and show the still under reduced motion.
+- `objects`, `space`, `print`, `signal`, `index`: product and still-life views kept in sync with price and finish; real views or plans for architecture and venues, with directions written out; print proportions without fake marks; show one software result and label samples; collections lead with the strongest work and restore selection, filters and focus.
+- `workspace` and `operations`: dashboards and tools. Open on work in progress, distinguish pending, stale, unavailable and zero, preserve drafts after errors, return focus to the control that opened a view, and recompute rates from filtered counts before rounding.
+
+**Design copy (Taste Copywriting)**
+- Hero: keep approved wording, name the subject, add one fact the picture can't tell you, check that a verb with two objects fits each one, and cut slogans and setup questions.
+- Move detail to where it's used: one example carries the idea, prices appear with their terms where people choose, and required facts, credits and disclosures stay visible.
+- Buttons: 2 to 4 words, naming the action and its object, readable alone ("Send" must send). Keep limits beside actions and flag missing contact details to the author.
+- Errors say what changed and give the smallest fix; the retry button names the affected items; never assume success. Label scripted demos.
+- One new fact or decision per section; keep names and meaning on phones. Plain language and familiar verbs.
+- Verify claims and causes against the source, label samples, and never invent outcomes, timings, requirements, urgency or proof.
 
 ## Guardrails
 - Do not enable the repo's automatic hook script; run checks manually.

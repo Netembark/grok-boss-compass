@@ -85,6 +85,15 @@ Every new site, redesign and landing page follows all of these steps. Add each p
     - Test: Lighthouse Accessibility 100 plus an axe scan with zero serious/critical issues, a keyboard-only pass, and a quick screen-reader pass (VoiceOver or NVDA). Note any items needing the client (video captions, PDF documents) in the launch report.
     - Don't install accessibility "overlay" widgets as a substitute; fix the code.
 39b. Cookie consent: follow the consent law that applies to the site's visitors (a consent banner is required in many regions). Where the business has decided, with that in mind, not to show a banner, the Privacy Policy gets a plain "Cookies and tracking" section that names the tools used (for example Google Tag Manager, Google Analytics 4, Google Ads), what they collect, and how visitors can opt out through browser settings or Google's ad settings. Don't set a Consent Mode "denied" default that would block tracking without a banner. Confirm the conversion tags fire on the live site.
+39c. Pre-launch legal protection checklist (Dec 21, 2026, from Ben Gusberg's "Protect yourself before you launch" checklist, required on every website build, redesign and landing page before launch):
+    - Privacy Policy and Terms of Service: both pages exist, are linked in the footer on every page, and match what the site actually collects and does. Where the business follows the no-cookie-banner approach in step 39b, the Privacy Policy includes its "Cookies and tracking" section, and no cookie consent banner or pop-up is added.
+    - Every form: near the submit button, say what the submitted data is used for and link to the Privacy Policy. Add a consent checkbox where consent is needed, for example for marketing emails or text messages. Form notifications still go to the business's own lead inbox as well as the client, if the business has that rule.
+    - Accessibility: complete step 39, including alt text on every image, enough color contrast, labels on every form field, keyboard-only use, and a screen-reader pass.
+    - Images and fonts: check every image and font for usage rights. Use the client's own photos first, then properly licensed royalty-free sources such as Pexels, and fonts with a license that allows web use. Flag anything whose rights can't be confirmed and replace it or list it for the owner.
+    - Claims: check every claim on the site, including results, reviews, testimonials, words like "best", awards, and prices. Flag anything that can't be backed up, and never invent reviews or results.
+    - If the site sells anything: include refund or return details and contact details, linked from the footer and the checkout or order pages.
+    - Lawyer questions: list the open legal questions the client should take to a lawyer before going live, such as industry-specific disclaimers, medical or legal advertising rules, or unclear image rights. Present the legal pages as drafts for review, and don't describe them as legal advice.
+    - Include the result of each item in the launch report.
 40. Confirm GA4, Google Tag Manager, Search Console and conversion tracking (calls, forms, purchases) all fire correctly after the changes.
 
 ## Phase 9: Validate and submit
@@ -104,7 +113,7 @@ Every new site, redesign and landing page follows all of these steps. Add each p
 - Don't overwrite human-written page content without approval. Metadata, alt text and schema are safe to automate; body copy goes to review.
 - No keyword stuffing, and respect the character limits in steps 19–20.
 - Work on staging first, then push to live.
-- No site or landing page launches without passing step 39 (ADA / WCAG 2.2 AA) and step 39b (no cookie pop-up; cookies explained in the Privacy Policy).
+- No site or landing page launches without passing step 39 (ADA / WCAG 2.2 AA), step 39b (cookie consent as described there), and step 39c (pre-launch legal protection checklist).
 - Call tracking numbers that differ across a site and its listings are intentional for some clients (e.g. car dealers); don't treat them as NAP errors.
 
 ## Customize for your business

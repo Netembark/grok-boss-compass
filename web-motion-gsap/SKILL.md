@@ -249,6 +249,45 @@ Other hover recipes: image zoom `scale 1` to `1.06` over 0.7 s `power3.out`; ani
 
 Init order: text reveals, scroll reveals, image reveals, parallax, galleries, story scenes, magnetic, cursor, mouse parallax, then `ScrollTrigger.refresh()`.
 
+## 7b. Official GSAP plugins (added Dec 21, 2026)
+From the official plugin skill in github.com/greensock/gsap-skills (MIT). Every GSAP plugin, including the formerly paid SplitText and MorphSVG, is now free for commercial use and ships in the public `gsap` npm package (`gsap/SplitText`, `gsap/MorphSVGPlugin`, and so on). Never add a GreenSock auth token, an `.npmrc` for `npm.greensock.com`, or a Club GSAP signup. The guardrails at the top still apply to every plugin: heavy motion only where approved, reduced motion, mobile performance, and website-change-guard on live client sites. Register each plugin once, before first use: `gsap.registerPlugin(SplitText, Flip)`. Load only the plugins a page uses.
+
+**SplitText (letter-by-letter, word or line headlines)**
+- `SplitText.create(target, { type: "words, chars" })` returns `chars`, `words`, `lines` and, with `mask`, `masks`. Split only the units you animate. `mask: "lines" | "words" | "chars"` wraps each unit in an `overflow: clip` wrapper for reveal effects.
+- Use `autoSplit: true` with `onSplit(self)` and build the animation inside `onSplit`, returning it, so the split reruns after fonts load or the width changes and the animation stays in sync. Without `autoSplit`, split after `document.fonts.ready`.
+- Accessibility: the default `aria: "auto"` puts an `aria-label` on the element and `aria-hidden` on the pieces. Use `aria: "none"` plus a screen-reader-only copy when the heading holds links or other semantics. Splitting chars only can cause mid-word breaks; include words or set `smartWrap: true`. `ignore: "sup"` leaves parts unsplit. Avoid `text-wrap: balance` on split text. No support for SVG `<text>`.
+- Call `split.revert()` (or let `gsap.context()` / `useGSAP()` revert) on teardown or route change.
+- Hero headline caution: don't hide the LCP heading behind a split that waits for JavaScript or fonts; animate it in quickly or leave it visible (see Performance rules). Under reduced motion, don't split; show the plain heading. Prefer line or word reveals on phones; char staggers on long headlines add many elements.
+
+**Flip (animate between two layout states)**
+- `const state = Flip.getState(".item")`, change the DOM (reorder, filter, add or remove, toggle a class, move an element between containers), then `Flip.from(state, { duration: 0.6, ease: "power3.inOut" })`. Options: `absolute`, `nested`, `scale` (default true, avoids stretching), `simple`, `onEnter` / `onLeave` for items that appear or disappear, `stagger`. Give items `data-flip-id` when the same item is re-created.
+- Good for gallery filters, card-to-detail expansion and list reordering. Keep it keyboard-operable and move focus sensibly after the change.
+
+**Draggable and Inertia (drag interactions)**
+- `Draggable.create(".box", { type: "x", bounds: "#container", inertia: true, edgeResistance: 0.8 })`; `type` can be `"x"`, `"y"`, `"x,y"`, `"rotation"` or `"scroll"`. `inertia: true` needs InertiaPlugin. Callbacks: `onDragStart`, `onDrag`, `onDragEnd`, `snap`.
+- WCAG 2.5.7: anything draggable also needs a non-drag control (previous/next buttons, arrow keys). Don't trap vertical page scroll on touch; use `type: "x"` for horizontal carousels and test on a phone. Provide visible buttons or labels.
+
+**Observer (swipe, wheel and pointer gestures)**
+- `Observer.create({ target: "#area", onUp, onDown, onLeft, onRight, tolerance: 10, type: "touch,pointer" })` normalizes swipes and scroll direction. Never use it to hijack normal page scrolling unless the owner approved heavy motion; keep native scroll, keyboard and focus working.
+
+**DrawSVG (draw or erase strokes)**
+- The `drawSVG` value is the visible segment of the stroke, `"start end"` in percent or length: `gsap.from("#path", { duration: 1.2, drawSVG: 0 })` draws from nothing; `gsap.fromTo("#path", { drawSVG: "0% 0%" }, { drawSVG: "0% 100%" })` is explicit. The element needs a visible `stroke` and `stroke-width`. Only strokes are affected, not fills. Prefer single-segment `<path>` elements; contents of `<use>` can't be changed. Good for signature underlines, route lines on maps and logo outlines; decorative SVGs stay `aria-hidden="true"`.
+
+**MorphSVG (morph one shape into another)**
+- `gsap.to("#menu", { duration: 0.4, morphSVG: "#close" })`; the object form takes `shape`, `type: "rotational"` (avoids kinks), `map`, `shapeIndex` (`"log"` prints the auto value; use it when a morph twists or inverts), `smooth` and `curveMode` (v3.14+). Shapes need not have the same point count. Convert `circle`, `rect`, `ellipse` and `line` with `MorphSVGPlugin.convertToPath()`. Typical uses: menu-to-close icons and shape transitions between sections.
+
+**MotionPath (move along a path)**
+- `gsap.to(".dot", { duration: 2, motionPath: { path: "#route", align: "#route", alignOrigin: [0.5, 0.5], autoRotate: true } })`; `path` is a selector, element, path string or array of points; `curviness` smooths point arrays. Can be scrubbed with ScrollTrigger for a marker travelling a route. MotionPathHelper is for development only.
+
+**ScrollToPlugin and ScrollSmoother**
+- `gsap.to(window, { duration: 1, scrollTo: { y: "#section", offsetY: 80 } })` animates scrolling to a position or element. With Lenis, prefer `lenis.scrollTo()` so the two don't fight, and skip the animation under reduced motion. ScrollSmoother is GSAP's own smooth scroll and needs a `#smooth-wrapper` / `#smooth-content` structure; this skill uses Lenis instead, so don't run both.
+
+**Other plugins**
+- ScrambleTextPlugin: scramble or decode text reveals (`scrambleText: { text: "New message", chars: "01", revealDelay: 0.5 }`). Keep the readable text available to screen readers and skip it under reduced motion.
+- TextPlugin: types or replaces text content. CustomEase (already covered in core), CustomWiggle and CustomBounce: custom eases; bounce and wiggle don't fit the cinematic tier. EasePack adds named eases.
+- Physics2DPlugin and PhysicsPropsPlugin: simple physics motion; rarely right for client sites.
+- GSDevTools and MotionPathHelper: development only; never ship them.
+
 ## 8. Performance rules
 - Animate `transform`, `opacity` and short-lived `clip-path`. Never animate `width`, `height`, `top`, `left`, `margin` or `padding` for movement. Use `filter: blur()` only on text or small elements.
 - `will-change` in CSS only on elements that actually animate; do not set `force3D` everywhere.
@@ -280,4 +319,4 @@ Init order: text reveals, scroll reveals, image reveals, parallax, galleries, st
 
 Related skills: motion-polish (micro-interactions, CSS-only motion), apple-design (interface philosophy, springs and gestures), taste-design and hallmark (visual direction), website-change-guard, website-seo-build-standard.
 
-Sources (MIT): https://github.com/greensock/gsap-skills (gsap-core, gsap-timeline, gsap-scrolltrigger, gsap-performance); https://github.com/MengTo/Skills (cinematic-gsap-lenis-motion-system); Lenis: https://github.com/darkroomengineering/lenis.
+Sources (MIT): https://github.com/greensock/gsap-skills (gsap-core, gsap-timeline, gsap-scrolltrigger, gsap-performance, gsap-plugins); https://github.com/MengTo/Skills (cinematic-gsap-lenis-motion-system); Lenis: https://github.com/darkroomengineering/lenis.
