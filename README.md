@@ -30,7 +30,7 @@ Tips:
 
 Docs checked Dec 10, 2026: [Claude Code skills](https://code.claude.com/docs/en/skills), [Claude: create custom skills](https://claude.com/docs/skills/how-to), [Codex skills](https://developers.openai.com/codex/skills), [Gemini CLI skills](https://geminicli.com/docs/cli/skills/), [Cursor skills](https://cursor.com/docs/context/skills).
 
-## Skills (103)
+## Skills (104)
 
 | Skill | What it's for | License notice |
 |---|---|---|
@@ -108,6 +108,7 @@ Docs checked Dec 10, 2026: [Claude Code skills](https://code.claude.com/docs/en/
 | [marketingskills-video](marketingskills-video/SKILL.md) | Use when choosing how to make a video (screen recording, HeyGen avatar, AI-generated, HyperFrames/Remotion code) or setting up a repeatable video process; hand off to the specialist video skills to build it. |  |
 | [meta-ads-campaign](meta-ads-campaign/SKILL.md) | Use when building a new Facebook/Instagram (Meta) campaign structure for a client or your own business: prospecting, retargeting and conversion tiers with video or image creatives, existing custom/lookalike audiences and exclusions, pixel/CAPI verified first, built paused and launched only on the owner's explicit go; includes the video-ad method (hooks, one-change tests, placement specs). Needs an active Meta Ads connection. |  |
 | [meta-ads-playbooks](meta-ads-playbooks/SKILL.md) | Use when asked to audit, research, write for, launch, pace, shift budget in, diagnose or report on a Facebook/Instagram (Meta) ad account on demand or on a schedule (health audit, competitor teardown, angles and copy, audiences, daily auditor, fatigue, breakdowns, Pixel and CAPI check, weekly report); read-only unless the owner approves a change. |  |
+| [modern-web-design](modern-web-design/SKILL.md) | Use when making client sites and landing pages look modern, unique and advanced: concept and art direction, choreographed motion, scroll-driven CSS, page transitions, optional 3D, visual hierarchy, and a jury-style final score. | MIT sources credited in SKILL.md |
 | [motion-polish](motion-polish/SKILL.md) | Use when building, reviewing or auditing UI micro-interactions and motion polish on a website or app: button press and hover feedback, popovers, tooltips, dropdowns, modals and drawers, enter and exit transitions, icon swaps, accordions, drag and swipe, CSS scroll-driven reveals, exact durations and easings, and deciding what should NOT animate. | MIT sources credited in SKILL.md |
 | [negative-keyword-list](negative-keyword-list/SKILL.md) | Use when mining a Google Ads (or Microsoft Ads) search-terms report for wasted spend and recommending the correct negative keyword match type (exact, phrase, or broad), then applying only the approved list. |  |
 | [new-account-seo-audit](new-account-seo-audit/SKILL.md) | Use when onboarding a new SEO client or asked for a first full/baseline SEO audit of a site: produces a scored, prioritized findings report (technical, indexation, CWV, on-page, content/E-E-A-T, schema, images, AI search/AEO, local/GBP, backlinks) with agency guardrails. | MIT sources credited in SKILL.md |
