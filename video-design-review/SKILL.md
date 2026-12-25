@@ -2,7 +2,8 @@
 name: video-design-review
 description: >-
   Use when planning the look of a video (color, type, layout, pacing) and
-  reviewing a render frame by frame, or when turning a website walkthrough into
+  reviewing a render frame by frame (including flash/photosensitivity QA), or
+  when turning a website walkthrough into
   a screen-recorded video clip.
 ---
 # Video design and screen recording (MIT)
@@ -13,7 +14,7 @@ Source: `$SKILL_FILES/claude-code-video-toolkit/.claude/skills/` from github.com
 
 ## Steps
 1. Before building, set the palette, type and layout from video-design, using client branding.
-2. After rendering (HyperFrames, HeyGen, ffmpeg), make a contact sheet and review: text legible and in safe zones, face centered on vertical, no blank frames, fast pacing for social.
+2. After rendering (HyperFrames, HeyGen, ffmpeg), make a contact sheet and review: text legible and in safe zones, face centered on vertical, no blank frames, fast pacing for social, and a **WCAG 2.3.1 flash/photosensitivity check** (no rapid high-contrast flashing exceeding 3 flashes per second).
 3. For site walkthroughs, use playwright-recording on public or staging pages only; never record logged-in client admin screens with private data.
 
 ## Guardrails

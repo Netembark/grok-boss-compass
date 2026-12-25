@@ -65,6 +65,16 @@ If an OpenSEO site audit is approved, use `run_site_audit` / `get_audit_status` 
 
 Indexation (GSC or OpenSEO `inspect_urls` / `get_search_console_performance`): submitted vs indexed, exclusion reasons, canonical conflicts, a sample of URL inspections, sitemap submitted vs found. Submit nothing. Without GSC, say so and use sitemap vs discovery plus `site:` as a weak proxy.
 
+**Search Console intent clustering (when GSC data or export is available):**
+- Separate high-impression, low-CTR pages (title/snippet problem, especially positions 4–10) from poor-ranking pages (ranking/content problem), and note when an AI Overview or rich result likely absorbs clicks.
+- Flag query cannibalization where two URLs or subdomains split impressions and clicks on the same query.
+- Group queries into intent clusters using copy-paste regular expressions tailored to the client (brand, question intent, pricing/cost intent, local/geo intent, core money/service intent, and 4+ word long-tail when data supports it). Report clicks, impressions, CTR, and average position per cluster, ranked by commercial value, and include each cluster's regex so the view can be reproduced directly in Search Console.
+
+**On-demand content-decay triage (when multi-month GSC data is available; on-demand only, not a recurring schedule):**
+- Flag pages whose Search Console clicks dropped 20% or more from their best recent month (apply a sensible minimum-click floor so tiny-volume noise is skipped).
+- Separate the likely cause before recommending action: seasonal dip, lost search demand, lost rankings, SERP features/AI Overviews absorbing clicks, or internal cannibalization (and note if the drop lines up with a core update).
+- Assign one clear action per flagged page: **REFRESH** (update stale info/angles), **MERGE** (consolidate cannibalizing pages), **KEEP** (seasonal or intact), or **REMOVE** (dead/obsolete).
+
 ### 4. Technical SEO
 - Crawlability: robots validity, blocked CSS/JS, key pages within ~3 clicks, orphan candidates, HTML over 2MB
 - Indexability: accidental noindex, canonical chains/cross-host canonicals, parameter duplicates, faceted traps, hreflang basics
@@ -119,7 +129,7 @@ Priority: **Critical** (blocks indexing or policy/security, fix now), **High** (
 
 ## Deliverable
 - `FULL-AUDIT-REPORT.md` — client-facing narrative
-- `ACTION-PLAN.md` — Critical > High > Medium > Low, phased (week 1, weeks 2–3, month 2, ongoing)
+- `ACTION-PLAN.md` — Critical > High > Medium > Low, phased (week 1, weeks 2–3, month 2, ongoing), grouped into scope-based approval batches (pages touched, expected gain, risk) so the owner can approve a batch quickly, with owner-level decisions (consolidating hosts, retiring URLs) called out separately
 - `audit-data.json` — health score, business type, category scores, findings with severity, phases
 - `findings/`, `screenshots/`, raw JSON/HTML as evidence
 
